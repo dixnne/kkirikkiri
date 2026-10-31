@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💜 과몰입 수다방: 덕질 & 썸썰 (Clase 6)</title>
+  <!-- Google Fonts: Inter & Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Noto+Sans+KR:wght@400;700;900&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --bg-dark: #0d0614;
+      --bg-card: #180b27;
+      --bg-card-hover: #231238;
+      --bora-primary: #7928ca;
+      --bora-light: #b87df8;
+      --bora-pastel: #e9d5ff;
+      --pink-neon: #ff0080;
+      --cyan-neon: #00f0ff;
+      --yellow-neon: #ffe600;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --border-glow: rgba(121, 40, 202, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Outfit', 'Noto Sans KR', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 15% 20%, rgba(121, 40, 202, 0.25) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(255, 0, 128, 0.2) 0%, transparent 40%),
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    }
+
+    /* Sticker aesthetic details */
+    .sticker {
+      display: inline-block;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      border-radius: 20px;
+      letter-spacing: 1px;
+      transform: rotate(-3deg);
+      box-shadow: 2px 2px 0px rgba(0,0,0,0.5);
+    }
+    .sticker-pink { background: var(--pink-neon); color: white; }
+    .sticker-bora { background: var(--bora-primary); color: white; }
+    .sticker-cyan { background: var(--cyan-neon); color: #000; }
+    .sticker-yellow { background: var(--yellow-neon); color: #000; }
+
+    header {
+      text-align: center;
+      padding: 3.5rem 1rem 2rem;
+      position: relative;
+    }
+
+    .badge-class {
+      background: rgba(233, 213, 255, 0.1);
+      border: 1px solid var(--bora-light);
+      color: var(--bora-pastel);
+      padding: 6px 18px;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 1rem;
+      backdrop-filter: blur(8px);
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      font-weight: 900;
+      line-height: 1.1;
+      background: linear-gradient(135deg, #fff 20%, var(--bora-pastel) 50%, var(--pink-neon) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      color: var(--text-muted);
+      max-width: 700px;
+      margin: 0 auto 1.5rem;
+    }
+
+    /* Nav Tabs */
+    .tab-nav {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin: 1.5rem auto 3rem;
+      max-width: 900px;
+      padding: 6px;
+      background: rgba(24, 11, 39, 0.7);
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 10px 20px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+      font-family: inherit;
+    }
+
+    .tab-btn:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--bora-primary), var(--pink-neon));
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(121, 40, 202, 0.4);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.25rem 5rem;
+    }
+
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* CARD STYLES & HOLOGRAPHIC FOIL */
+    .holo-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid rgba(233, 213, 255, 0.12);
+      border-radius: 20px;
+      padding: 1.75rem;
+      overflow: hidden;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .holo-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(233, 213, 255, 0.35);
+      box-shadow: 0 12px 30px rgba(121, 40, 202, 0.25);
+    }
+
+    .holo-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(
+        115deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.08) 45%,
+        rgba(0, 240, 255, 0.1) 50%,
+        rgba(255, 0, 128, 0.1) 55%,
+        transparent 70%
+      );
+      transform: rotate(-25deg);
+      pointer-events: none;
+      transition: transform 0.6s ease;
+    }
+
+    .holo-card:hover::before {
+      transform: rotate(-25deg) translate(20%, 20%);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Korean Vocab Box */
+    .vocab-pill {
+      background: rgba(121, 40, 202, 0.15);
+      border: 1px solid var(--bora-primary);
+      border-radius: 14px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      transition: all 0.2s;
+    }
+
+    .vocab-pill:hover {
+      background: rgba(121, 40, 202, 0.25);
+    }
+
+    .vocab-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .kr-word {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .kr-roman {
+      font-size: 0.85rem;
+      color: var(--bora-pastel);
+      font-weight: 600;
+    }
+
+    .es-trans {
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      font-weight: 500;
+    }
+
+    .example-box {
+      background: rgba(0, 0, 0, 0.35);
+      padding: 0.85rem;
+      border-radius: 10px;
+      margin-top: 0.4rem;
+      border-left: 3px solid var(--pink-neon);
+      font-size: 0.9rem;
+    }
+
+    .example-box .kr {
+      color: #ffb8e4;
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .example-box .es {
+      color: #94a3b8;
+      font-size: 0.85rem;
+    }
+
+    /* Audio Speaker Button */
+    .audio-play-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: white;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .audio-play-btn:hover {
+      background: var(--pink-neon);
+      transform: scale(1.15);
+    }
+
+    /* SOUNDBOARD SECTION */
+    .soundboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .sound-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 1.2rem 1rem;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      font-family: inherit;
+    }
+
+    .sound-btn:hover {
+      transform: translateY(-5px) scale(1.03);
+      background: rgba(121, 40, 202, 0.3);
+      border-color: var(--pink-neon);
+      box-shadow: 0 8px 20px rgba(255, 0, 128, 0.3);
+    }
+
+    .sound-btn:active {
+      transform: scale(0.95);
+    }
+
+    .sound-emoji {
+      font-size: 2rem;
+    }
+
+    .sound-label {
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .sound-sub {
+      font-size: 0.75rem;
+      color: var(--bora-pastel);
+    }
+
+    /* WORLD CUP SECTION */
+    .wc-container {
+      background: var(--bg-card);
+      border-radius: 24px;
+      padding: 2rem;
+      border: 1px solid rgba(255,255,255,0.1);
+      text-align: center;
+    }
+
+    .wc-matchup {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    @media (max-width: 650px) {
+      .wc-matchup {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+    }
+
+    .wc-versus {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--pink-neon);
+      text-shadow: 0 0 15px rgba(255,0,128,0.6);
+    }
+
+    .wc-card {
+      background: linear-gradient(145deg, #1f0d36, #120622);
+      border: 2px solid rgba(121, 40, 202, 0.4);
+      border-radius: 20px;
+      padding: 1.75rem 1.25rem;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .wc-card:hover {
+      border-color: var(--cyan-neon);
+      transform: scale(1.04);
+      box-shadow: 0 10px 30px rgba(0, 240, 255, 0.3);
+    }
+
+    .wc-img-placeholder {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 3px solid var(--bora-light);
+    }
+
+    .wc-name {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 0.3rem;
+    }
+
+    .wc-tag {
+      font-size: 0.85rem;
+      color: var(--bora-pastel);
+      margin-bottom: 0.75rem;
+    }
+
+    .wc-vote-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .wc-card:hover .wc-vote-btn {
+      background: var(--pink-neon);
+    }
+
+    .wc-sentence-prompt {
+      background: rgba(0,0,0,0.4);
+      border-radius: 14px;
+      padding: 1rem;
+      margin-top: 1.5rem;
+      border: 1px dashed var(--bora-light);
+      text-align: left;
+    }
+
+    /* STORYTELLING GENERATOR */
+    .slot-machine-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .slot-box {
+      background: rgba(0,0,0,0.4);
+      border: 2px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 1.25rem;
+      text-align: center;
+      transition: all 0.3s;
+    }
+
+    .slot-box.shuffling {
+      animation: slotPulse 0.15s infinite;
+      border-color: var(--yellow-neon);
+    }
+
+    @keyframes slotPulse {
+      0% { transform: translateY(-2px); }
+      50% { transform: translateY(2px); }
+      100% { transform: translateY(0); }
+    }
+
+    .slot-header {
+      font-size: 0.75rem;
+      color: var(--bora-pastel);
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+
+    .slot-val-kr {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 0.3rem;
+    }
+
+    .slot-val-es {
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+
+    .action-btn-large {
+      background: linear-gradient(135deg, var(--pink-neon), var(--bora-primary));
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 16px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 8px 25px rgba(255, 0, 128, 0.4);
+      transition: all 0.25s ease;
+      font-family: inherit;
+    }
+
+    .action-btn-large:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 30px rgba(255, 0, 128, 0.6);
+    }
+
+    /* DEBATE BATTLE */
+    .debate-card {
+      background: var(--bg-card);
+      border-radius: 20px;
+      padding: 2rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 2rem;
+    }
+
+    .debate-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+
+    @media (max-width: 650px) {
+      .debate-options {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .debate-option-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 1.5rem;
+      text-align: left;
+      color: white;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .debate-option-btn:hover {
+      background: rgba(121, 40, 202, 0.2);
+      border-color: var(--bora-light);
+    }
+
+    .debate-option-btn.selected {
+      background: rgba(255, 0, 128, 0.2);
+      border-color: var(--pink-neon);
+      box-shadow: 0 0 20px rgba(255, 0, 128, 0.3);
+    }
+
+    .debate-meter {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.5rem;
+    }
+
+    .debate-meter-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--bora-primary), var(--pink-neon));
+      width: 50%;
+      transition: width 0.5s ease;
+    }
+
+    /* PHOTOCARD FOIL SPECIAL */
+    .poka-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .poka-card {
+      aspect-ratio: 55 / 85; /* Standard Photocard ratio */
+      background: linear-gradient(135deg, #2a0845, #6441a5);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .poka-card:hover {
+      transform: translateY(-8px) rotate(1deg);
+    }
+
+    .poka-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, 
+        rgba(255,255,255,0.3) 0%, 
+        rgba(255,0,128,0.2) 25%, 
+        rgba(0,240,255,0.2) 50%, 
+        transparent 75%
+      );
+      mix-blend-mode: overlay;
+      pointer-events: none;
+    }
+
+    .poka-badge {
+      align-self: flex-start;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(4px);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .poka-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      margin: auto 0;
+    }
+
+    .poka-emoji {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5));
+    }
+
+    .poka-kr {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .poka-es {
+      font-size: 0.75rem;
+      color: var(--bora-pastel);
+      margin-top: 4px;
+    }
+
+    /* Modal Styling */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(10, 3, 20, 0.85);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 1.5rem;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #19092c;
+      border: 1px solid var(--bora-light);
+      border-radius: 24px;
+      max-width: 500px;
+      width: 100%;
+      padding: 2rem;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+      animation: modalPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes modalPop {
+      from { transform: scale(0.85); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      cursor: pointer;
+    }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: rgba(255, 0, 128, 0.9);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      backdrop-filter: blur(10px);
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      z-index: 999;
+      pointer-events: none;
+    }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="badge-class">
+      <i data-lucide="sparkles" style="width: 15px; height: 15px; color: var(--pink-neon);"></i>
+      CLASE 6 • BANMAL 100% REAL
+    </div>
+    <h1>과몰입 수다방: 덕질 & 썸썰</h1>
+    <p class="subtitle">
+      Aprende a contar chismes jugosos (썰), ventilar tus amores platónicos y fangirlear con el léxico que usan los jóvenes en Seúl y Weverse.
+    </p>
+
+    <!-- NAVIGATION TABS -->
+    <nav class="tab-nav">
+      <button class="tab-btn active" onclick="switchTab('teoria-chisme')">
+        <i data-lucide="message-circle-heart" style="width: 18px; height: 18px;"></i>
+        1. El Arte del Chisme (썸 & 썰)
+      </button>
+      <button class="tab-btn" onclick="switchTab('teoria-kpop')">
+        <i data-lucide="flame" style="width: 18px; height: 18px;"></i>
+        2. Diccionario Fan & Dramas (덕질)
+      </button>
+      <button class="tab-btn" onclick="switchTab('juegos')">
+        <i data-lucide="gamepad-2" style="width: 18px; height: 18px;"></i>
+        3. Actividades & Dinámicas
+      </button>
+      <button class="tab-btn" onclick="switchTab('soundboard')">
+        <i data-lucide="volume-2" style="width: 18px; height: 18px;"></i>
+        4. Fan Soundboard (수다방)
+      </button>
+    </nav>
+  </header>
+
+  <div class="container">
+
+    <!-- TAB 1: TEORÍA CHISME Y RELACIONES -->
+    <section id="teoria-chisme" class="tab-content active">
+      <div class="grid-2">
+        <!-- Formulas de apertura -->
+        <div class="holo-card">
+          <span class="sticker sticker-pink" style="margin-bottom: 0.75rem;">El Gancho Narrativo</span>
+          <h2 class="section-title">
+            <i data-lucide="sparkle" style="color: var(--pink-neon);"></i>
+            Fórmulas de Apertura
+          </h2>
+          <p style="color: #cbd5e1; font-size: 0.9rem; margin-bottom: 1.25rem;">
+            Antes de soltar el bombazo, necesitas captar la atención de la mesa y crear tensión dramática en Banmal.
+          </p>
+
+          <div class="vocab-pill">
+            <div class="vocab-header">
+              <span class="kr-word">
+                너 놀라지 말고 들어봐...
+                <button class="audio-play-btn" onclick="speakKorean('너 놀라지 말고 들어봐...')"><i data-lucide="volume-2" style="width: 14px; height: 14px;"></i></button>
+              </span>
+            </div>
+            <span class="es-trans">Escucha esto, pero no te vayas a espantar / sorprender...</span>
+            <div class="example-box">
+              <div class="kr">«야, 너 놀라지 말고 들어봐... 걔 어제 누구 만났게?»</div>
+              <div class="es">Oye, no te vayas a ir de espaldas... ¿a que no sabes a quién vio ayer?</div>
+            </div>
+          </div>
+
+          <div class="vocab-pill">
+            <div class="vocab-header">
+              <span class="kr-word">
+                아니 글쎄, 걔가 글쎄...!
+                <button class="audio-play-btn" onclick="speakKorean('아니 글쎄, 걔가 글쎄...!')"><i data-lucide="volume-2" style="width: 14px; height: 14px;"></i></button>
+              </span>
+            </div>
+            <span class="es-trans">¡Es que no me lo vas a creer, ese vato / esa chica...!</span>
+            <div class="example-box">
+              <div class="kr">«아니 글쎄, 걔가 글쎄 나한테 먼저 연락했다니까!»</div>
+              <div class="es">¡Es que créeme, ese vato me mandó mensaje primero a mí!</div>
+            </div>
+          </div>
+
+          <div class="vocab-pill">
+            <div class="vocab-header">
+              <span class="kr-word">
+                이건 진짜 우리끼리만 아는 비밀인데...
+                <button class="audio-play-btn" onclick="speakKorean('이건 진짜 우리끼리만 아는 비밀인데...')"><i data-lucide="volume-2" style="width: 14px; height: 14px;"></i></button>
+              </span>
+            </div>
+            <span class="es-trans">Esto de verdad es un secreto solo entre nosotros...</span>
+          </div>
+        </div>
+
+        <!-- Vocabulario de Relaciones -->
+        <div class="holo-card">
+          <span class="sticker sticker-bora" style="margin-bottom: 0.75rem;">Crushes & Amigos</span>
+          <h2 class="section-title">
+            <i data-lucide="heart-handshake" style="color: var(--bora-light);"></i>
+            Vocabulario de 썸 & 연애
+          </h2>
+
+          <div class="vocab-pill">
+            <div class="vocab-header">
+              <span class="kr-word">
+                짝사랑 <span class="kr-roman">(Jjak-sa-rang)</span>
+                <button class="audio-play-btn" onclick="speakKorean('짝사랑')"><i data-lucide="volume-2" style="width: 14px; height: 14px;"></i></button>
+              </span>
+              <span class="sticker sticker-cyan">Amor Platónico</span>
+            </div>
+            <span class="es-trans">Amor unilateral / no correspondido.</span>
+            <div class="example-box">
+              <div class="kr">«나 사실 걔 1년 동안 짝사랑했잖아.»</div>
+              <div class="es">La verdad es que estuve enamorad@ en secreto de él/ella un año entero.</div>
+            </div>
+          </div>
+
+          <div class="vocab-pill">
+            <div class="vocab-header">
+              <span class="kr-word">
+                눈치 <span class="kr-roman">(Nun-chi)</span>
+                <button class="audio-play-btn" onclick="speakKorean('눈치 없다, 눈치 채다')"><i data-lucide="volume-2" style="width: 14px; height: 14px;"></i></button>
+              </span>
+              <span class="sticker sticker-yellow">Tacto Social</span>
+            </div>
+            <span class="es-trans">El sexto sentido social de intuición y tacto en Corea.</span>
+            <div class="example-box">
+              <div class="kr">«걔 진짜 눈치 없어! 내가 티를 그렇게 냈는데!»</div>
+              <div class="es">¡Ese vato es cero perceptivo! ¡Si le di todas las indirectas del mundo!</div>
+            </div>
+            <div class="example-box" style="border-left-color: var(--cyan-neon);">
+              <div class="kr">«걔 눈치 챈 것 같아...»</div>
+              <div class="es">Creo que ya se dio cuenta / olió la movida...</div>
+            </div>
+          </div>
+
+          <div class="vocab-pill">
+            <div class="vocab-header">
+              <span class="kr-word">
+                어장관리 <span class="kr-roman">(Eo-jang-gwan-ri)</span>
+                <button class="audio-play-btn" onclick="speakKorean('어장관리')"><i data-lucide="volume-2" style="width: 14px; height: 14px;"></i></button>
+              </span>
+              <span class="sticker sticker-pink">Pecera</span>
+            </div>
+            <span class="es-trans">Tener a varios en lista de espera / coquetear sin formalizar.</span>
+            <div class="example-box">
+              <div class="kr">«걔 완전 어장관리하잖아! 절대 넘어가지 마!»</div>
+              <div class="es">¡Ese vato tiene a toda la pecera nadando! ¡Ni se te ocurra caer!</div>
+            </div>
+          </div>
+
+          <div class="vocab-pill">
+            <div class="vocab-header">
+              <span class="kr-word">
+                직진남 / 직진녀 vs 밀당
+                <button class="audio-play-btn" onclick="speakKorean('직진남, 밀당')"><i data-lucide="volume-2" style="width: 14px; height: 14px;"></i></button>
+              </span>
+            </div>
+            <span class="es-trans">El/la que va sin rodeos frente al juego del tira y afloja.</span>
+            <div class="example-box">
+              <div class="kr">«난 밀당하는 사람보다 직진남이 훨씬 좋아.»</div>
+              <div class="es">A mí me gusta mil veces más alguien directo que alguien que se haga del rogar.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Conectores Gramaticales -->
+      <div class="holo-card" style="margin-top: 1.5rem;">
+        <span class="sticker sticker-yellow" style="margin-bottom: 0.75rem;">Conectores Clave</span>
+        <h2 class="section-title">
+          <i data-lucide="git-merge" style="color: var(--yellow-neon);"></i>
+          Estructuras Gramaticales para el Clímax de la Anécdota
+        </h2>
+        <div class="grid-3">
+          <div class="vocab-pill">
+            <span class="kr-word">~는데 글쎄...</span>
+            <span class="es-trans" style="font-weight: 700; color: #fff;">Estaba haciendo X, ¡y de repente...!</span>
+            <p style="font-size: 0.85rem; color: #cbd5e1; margin-top: 4px;">Introduce el giro de trama inesperado en la historia.</p>
+            <div class="example-box">
+              <div class="kr">«길 가고 있었는데 글쎄, 전남친이랑 마주친 거야!»</div>
+              <div class="es">Iba caminando tan tranquila por la calle, ¡y que me topo a mi ex de frente!</div>
+            </div>
+          </div>
+
+          <div class="vocab-pill">
+            <span class="kr-word">~길래</span>
+            <span class="es-trans" style="font-weight: 700; color: #fff;">Como vi que / Dado que hizo X...</span>
+            <p style="font-size: 0.85rem; color: #cbd5e1; margin-top: 4px;">Explica el detonante visual o auditivo que motivó tu reacción.</p>
+            <div class="example-box">
+              <div class="kr">«걔가 나 보고 웃길래, 나도 심쿵했잖아.»</div>
+              <div class="es">Como vi que me sonrió, a mí también me dio un vuelco el corazón.</div>
+            </div>
+          </div>
+
+          <div class="vocab-pill">
+            <div class="vocab-header">
+              <span class="kr-word">[Sujeto] 때문에 미치겠어!</span>
+            </div>
+            <span class="es-trans" style="font-weight: 700; color: #fff;">¡Me vuelve loco/a tal cosa!</span>
+            <p style="font-size: 0.85rem; color: #cbd5e1; margin-top: 4px;">Para expresar frustración o fascinación desbordada.</p>
+            <div class="example-box">
+              <div class="kr">«걔 카톡 답장 속도 때문에 미치겠어!»</div>
+              <div class="es">¡Me vuelve loca la lentitud con la que contesta los mensajes!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: TEORÍA KPOP Y DRAMAS -->
+    <section id="teoria-kpop" class="tab-content">
+      <div class="grid-2">
+        <!-- Jerarquía Fan -->
+        <div class="holo-card">
+          <span class="sticker sticker-pink" style="margin-bottom: 0.75rem;">Fandom Hierarchy</span>
+          <h2 class="section-title">
+            <i data-lucide="crown" style="color: var(--yellow-neon);"></i>
+            La Jerarquía del Fandom (덕질)
+          </h2>
+
+          <div class="poka-grid" style="grid-template-columns: 1fr 1fr; margin-bottom: 1.5rem;">
+            <div class="poka-card" onclick="speakKorean('최애, 내 최애는 무조건 정국이야')">
+              <div class="poka-badge">ULTIMATE BIAS</div>
+              <div class="poka-content">
+                <div class="poka-emoji">👑</div>
+                <div class="poka-kr">최애 (Choi-ae)</div>
+                <div class="poka-es">Tu sesgo supremo</div>
+              </div>
+              <div style="font-size: 0.7rem; color: #fff; text-align: center;">«내 최애는 무조건 정국이야»</div>
+            </div>
+
+            <div class="poka-card" onclick="speakKorean('차애, 최애는 정국인데, 차애는 지민이야')">
+              <div class="poka-badge">BIAS WRECKER</div>
+              <div class="poka-content">
+                <div class="poka-emoji">⚡</div>
+                <div class="poka-kr">차애 (Cha-ae)</div>
+                <div class="poka-es">Tu segundo favorito</div>
+              </div>
+              <div style="font-size: 0.7rem; color: #fff; text-align: center;">«차애는 지민이야»</div>
+            </div>
+          </div>
+
+          <div class="vocab-pill">
+            <div class="vocab-header">
+              <span class="kr-word">입덕 (Ip-deok) ↔ 탈덕 (Tal-deok)</span>
+              <button class="audio-play-btn" onclick="speakKorean('입덕, 탈덕')"><i data-lucide="volume-2" style="width: 14px; height: 14px;"></i></button>
+            </div>
+            <span class="es-trans">Entrar al fandom (caer en el pozo) vs Salirse del fandom.</span>
+            <div class="example-box">
+              <div class="kr">«나 그 직캠 무대 보고 입덕했잖아.»</div>
+              <div class="es">Caí redondita en el fandom después de ver ese fancam.</div>
+            </div>
+          </div>
+
+          <div class="vocab-pill">
+            <div class="vocab-header">
+              <span class="kr-word">성덕 (Seong-deok)</span>
+              <span class="sticker sticker-cyan">Exitoso</span>
+            </div>
+            <span class="es-trans">Fan exitos@: logró primera fila, respuesta o interacción directa.</span>
+          </div>
+        </div>
+
+        <!-- Conciertos y Escenarios -->
+        <div class="holo-card">
+          <span class="sticker sticker-bora" style="margin-bottom: 0.75rem;">Stage & Merch</span>
+          <h2 class="section-title">
+            <i data-lucide="mic-2" style="color: var(--pink-neon);"></i>
+            Reacciones a Escenarios & Conciertos
+          </h2>
+
+          <div class="vocab-pill">
+            <div class="vocab-header">
+              <span class="kr-word">
+                라이브 찢었다!
+                <button class="audio-play-btn" onclick="speakKorean('라이브 찢었다!')"><i data-lucide="volume-2" style="width: 14px; height: 14px;"></i></button>
+              </span>
+            </div>
+            <span class="es-trans">Literal: "Desgarraron el en vivo". Cantaron perfecto sin playback.</span>
+            <div class="example-box">
+              <div class="kr">«와, 보컬 라이브 완전 찢었다!»</div>
+              <div class="es">¡Uff, cantaron en vivo brutal, rompieron el escenario!</div>
+            </div>
+          </div>
+
+          <div class="vocab-pill">
+            <div class="vocab-header">
+              <span class="kr-word">
+                피켓팅 (Pi-ket-ting)
+                <button class="audio-play-btn" onclick="speakKorean('피켓팅')"><i data-lucide="volume-2" style="width: 14px; height: 14px;"></i></button>
+              </span>
+              <span class="sticker sticker-pink">피 (Sangre) + Ticketing</span>
+            </div>
+            <span class="es-trans">Guerra a muerte cibernética por conseguir boletos de concierto.</span>
+            <div class="example-box">
+              <div class="kr">«나 이번 콘서트 피켓팅 성공했잖아! 눈물 나...»</div>
+              <div class="es">¡Sobreviví a la guerra de boletos para el concierto! Estoy llorando.</div>
+            </div>
+          </div>
+
+          <div class="vocab-pill">
+            <div class="vocab-header">
+              <span class="kr-word">
+                레전드 갱신 & 비주얼 미쳤다
+                <button class="audio-play-btn" onclick="speakKorean('레전드 갱신, 비주얼 미쳤다')"><i data-lucide="volume-2" style="width: 14px; height: 14px;"></i></button>
+              </span>
+            </div>
+            <span class="es-trans">Superar su propio récord de perfección / Guapura irreal.</span>
+          </div>
+
+          <div class="vocab-pill">
+            <div class="vocab-header">
+              <span class="kr-word">포카 (Po-ka)</span>
+              <span class="sticker sticker-yellow">Photocard</span>
+            </div>
+            <span class="es-trans">Photocard coleccionable del álbum.</span>
+            <div class="example-box">
+              <div class="kr">«앨범 깠는데 최애 포카 나왔어 대박!»</div>
+              <div class="es">¡Abrí el álbum y me salió la photocard de mi bias, qué locura!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- K-Dramas Section -->
+      <div class="holo-card" style="margin-top: 1.5rem;">
+        <span class="sticker sticker-cyan" style="margin-bottom: 0.75rem;">Dorama Talk</span>
+        <h2 class="section-title">
+          <i data-lucide="tv" style="color: var(--cyan-neon);"></i>
+          Chisme de K-Dramas & Personajes
+        </h2>
+
+        <div class="grid-4" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem;">
+          <div class="vocab-pill">
+            <span class="kr-word">과몰입러 (Gwa-mol-ip-reo)</span>
+            <span class="es-trans">Alguien tan obsesionado que sufre como si fuera su propia vida.</span>
+          </div>
+
+          <div class="vocab-pill">
+            <span class="kr-word">본방사수 (Bon-bang-sa-su)</span>
+            <span class="es-trans">Ver el capítulo en vivo el día del estreno cueste lo que cueste.</span>
+          </div>
+
+          <div class="vocab-pill">
+            <span class="kr-word">케미 미쳤다 (Chemi)</span>
+            <span class="es-trans">Química de infarto entre los protagonistas («둘이 케미 진짜 미쳤어!»).</span>
+          </div>
+
+          <div class="vocab-pill">
+            <span class="kr-word">서브병 (Sub-byeong)</span>
+            <span class="es-trans">El síndrome del secundario: enamorarse sabiendo que le romperán el corazón.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ACTIVIDADES Y DINÁMICAS INTERACTIVAS -->
+    <section id="juegos" class="tab-content">
+      <!-- DInámica 1: Mundial de Bias -->
+      <div class="wc-container" style="margin-bottom: 2rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+          <div style="text-align: left;">
+            <span class="sticker sticker-pink">Dinámica 1</span>
+            <h2 style="font-size: 1.8rem; font-weight: 900; margin-top: 0.3rem;">최애 월드컵 (Mundial de Bias & K-Dramas)</h2>
+            <p style="color: #94a3b8; font-size: 0.9rem;">Elige tu favorito y practica justificar tu elección en 100% Banmal con la plantilla inferior.</p>
+          </div>
+          <button class="action-btn-large" onclick="nextWorldCupMatch()" style="padding: 10px 20px; font-size: 0.9rem;">
+            <i data-lucide="refresh-cw" style="width: 16px; height: 16px;"></i> Siguiente Duelo
+          </button>
+        </div>
+
+        <div class="wc-matchup">
+          <!-- Card A -->
+          <div class="wc-card" id="wc-card-a" onclick="voteBias('A')">
+            <div class="wc-img-placeholder" id="wc-img-a">🎤</div>
+            <div class="wc-name" id="wc-name-a">정국 (Jungkook)</div>
+            <div class="wc-tag" id="wc-tag-a">«라이브 찢는 메인보컬»</div>
+            <button class="wc-vote-btn"><i data-lucide="heart" style="width: 14px; height: 14px;"></i> Votar por A</button>
+          </div>
+
+          <div class="wc-versus">VS</div>
+
+          <!-- Card B -->
+          <div class="wc-card" id="wc-card-b" onclick="voteBias('B')">
+            <div class="wc-img-placeholder" id="wc-img-b">🕺</div>
+            <div class="wc-name" id="wc-name-b">차은우 (Cha Eun-woo)</div>
+            <div class="wc-tag" id="wc-tag-b">«비주얼 미친 얼굴천재»</div>
+            <button class="wc-vote-btn"><i data-lucide="heart" style="width: 14px; height: 14px;"></i> Votar por B</button>
+          </div>
+        </div>
+
+        <!-- Sentence Generator for Debate -->
+        <div class="wc-sentence-prompt">
+          <div style="color: var(--yellow-neon); font-weight: 800; font-size: 0.85rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 6px;">
+            <i data-lucide="message-square-plus" style="width: 16px; height: 16px;"></i>
+            ¡RETO ORAL EN BANMAL! Justifica tu voto en voz alta:
+          </div>
+          <div id="wc-speech-template" style="font-size: 1.15rem; font-weight: 700; color: #fff;">
+            «솔직히 비주얼은 B인데, 라이브는 A가 찢었잖아!»
+          </div>
+          <div style="font-size: 0.85rem; color: #94a3b8; margin-top: 4px;">
+            (Para practicar: «A는 완전 직진남인데 B는 눈치가 너무 없어.» / «A 때문에 미치겠어!»)
+          </div>
+        </div>
+      </div>
+
+      <!-- Dinámica 2: Storytelling Puzzle -->
+      <div class="wc-container" style="margin-bottom: 2rem;">
+        <div style="text-align: left; margin-bottom: 1rem;">
+          <span class="sticker sticker-yellow">Dinámica 2</span>
+          <h2 style="font-size: 1.8rem; font-weight: 900; margin-top: 0.3rem;">썰타임 텔레파시 (Storytelling Slot Machine)</h2>
+          <p style="color: #94a3b8; font-size: 0.9rem;">
+            Genera 3 cartas de chisme al azar. El alumno tiene 20 segundos para hilar una anécdota usando <b>«너 놀라지 말고 들어봐...»</b>, <b>«~는데 글쎄»</b> y <b>«~길래»</b>.
+          </p>
+        </div>
+
+        <div class="slot-machine-grid">
+          <div class="slot-box" id="slot-who">
+            <div class="slot-header">¿Con quién? (인물)</div>
+            <div class="slot-val-kr" id="slot-who-kr">전남친</div>
+            <div class="slot-val-es" id="slot-who-es">Mi ex novio</div>
+          </div>
+
+          <div class="slot-box" id="slot-where">
+            <div class="slot-header">¿Dónde? (장소)</div>
+            <div class="slot-val-kr" id="slot-where-kr">홍대 콘서트장</div>
+            <div class="slot-val-es" id="slot-where-es">En concierto en Hongdae</div>
+          </div>
+
+          <div class="slot-box" id="slot-what">
+            <div class="slot-header">¿Qué pasó? (상황)</div>
+            <div class="slot-val-kr" id="slot-what-kr">눈 마주침</div>
+            <div class="slot-val-es" id="slot-what-es">Cruzaron miradas fijas</div>
+          </div>
+        </div>
+
+        <div style="margin: 1.5rem 0;">
+          <button class="action-btn-large" onclick="spinStorySlots()">
+            <i data-lucide="shuffle" style="width: 20px; height: 20px;"></i>
+            ¡Girar Ruleta de Chisme!
+          </button>
+        </div>
+
+        <!-- Ayuda memoria de estructura -->
+        <div style="background: rgba(121, 40, 202, 0.15); border: 1px solid var(--bora-primary); border-radius: 16px; padding: 1.25rem; text-align: left;">
+          <span style="color: var(--bora-pastel); font-weight: 800; font-size: 0.85rem;">📝 ESQUELETO DE LA HISTORIA (20 SEGUNDOS):</span>
+          <div style="margin-top: 0.5rem; line-height: 1.8; font-size: 0.95rem;">
+            1. <b>Apertura:</b> «야, 너 놀라지 말고 들어봐...»<br>
+            2. <b>Escenario & Giro:</b> «내가 <span id="hint-where" style="color:var(--cyan-neon);">[Lugar]</span>에 있었는데 글쎄, <span id="hint-who" style="color:var(--pink-neon);">[Quién]</span>이랑 마주친 거야!»<br>
+            3. <b>Reacción:</b> «걔가 나한테 <span id="hint-what" style="color:var(--yellow-neon);">[Acción]</span>길래, 진짜 심쿵해서 미치는 줄 알았잖아!»
+          </div>
+        </div>
+      </div>
+
+      <!-- Dinámica 3: 덕질 토론 배틀 (Debate Fanático) -->
+      <div class="debate-card">
+        <span class="sticker sticker-cyan">Dinámica 3</span>
+        <h2 style="font-size: 1.8rem; font-weight: 900; margin: 0.3rem 0 1rem;">덕질 토론 배틀 (Debate Fanático Relámpago)</h2>
+        <p style="color: #94a3b8; font-size: 0.9rem; margin-bottom: 1.5rem;">
+          Dilemas imposibles del K-Pop y la vida amorosa. Haz que los estudiantes voten por su bando y debatan con frases de Banmal.
+        </p>
+
+        <!-- Dilema 1 -->
+        <div style="margin-bottom: 2.5rem;">
+          <h3 style="font-size: 1.15rem; color: #fff; margin-bottom: 0.75rem;">
+            🔥 DILEMA 1: El concierto soñado
+          </h3>
+          <div class="debate-options">
+            <div class="debate-option-btn" id="d1-opt-a" onclick="voteDebate(1, 'A')">
+              <div>
+                <b style="font-size: 1.1rem; color: var(--pink-neon);">OPCIÓN A</b>
+                <p style="margin-top: 0.5rem; font-size: 0.95rem;">Ir a primera fila de estadio, pero tu bias NUNCA te mira a los ojos en todo el concierto.</p>
+              </div>
+              <div>
+                <span id="d1-count-a" style="font-weight: 800; font-size: 0.85rem; color: var(--bora-pastel);">0 votos</span>
+                <div class="debate-meter"><div class="debate-meter-fill" id="d1-bar-a" style="width: 50%;"></div></div>
+              </div>
+            </div>
+
+            <div class="debate-option-btn" id="d1-opt-b" onclick="voteDebate(1, 'B')">
+              <div>
+                <b style="font-size: 1.1rem; color: var(--cyan-neon);">OPCIÓN B</b>
+                <p style="margin-top: 0.5rem; font-size: 0.95rem;">Topártelo en la calle a 1 metro y que te sonría directo, pero no canta nada ni hay show.</p>
+              </div>
+              <div>
+                <span id="d1-count-b" style="font-weight: 800; font-size: 0.85rem; color: var(--bora-pastel);">0 votos</span>
+                <div class="debate-meter"><div class="debate-meter-fill" id="d1-bar-b" style="width: 50%;"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dilema 2 -->
+        <div>
+          <h3 style="font-size: 1.15rem; color: #fff; margin-bottom: 0.75rem;">
+            💔 DILEMA 2: ¿Con cuál te quedas para salir?
+          </h3>
+          <div class="debate-options">
+            <div class="debate-option-btn" id="d2-opt-a" onclick="voteDebate(2, 'A')">
+              <div>
+                <b style="font-size: 1.1rem; color: var(--yellow-neon);">OPCIÓN A: El Chaebol Despistado</b>
+                <p style="margin-top: 0.5rem; font-size: 0.95rem;">Tiene cara de protagonista millonario de dorama, pero <b>눈치 cero</b> (nunca capta una sola indirecta).</p>
+              </div>
+              <div>
+                <span id="d2-count-a" style="font-weight: 800; font-size: 0.85rem; color: var(--bora-pastel);">0 votos</span>
+                <div class="debate-meter"><div class="debate-meter-fill" id="d2-bar-a" style="width: 50%;"></div></div>
+              </div>
+            </div>
+
+            <div class="debate-option-btn" id="d2-opt-b" onclick="voteDebate(2, 'B')">
+              <div>
+                <b style="font-size: 1.1rem; color: #ff6b6b;">OPCIÓN B: El Atento Pecera</b>
+                <p style="margin-top: 0.5rem; font-size: 0.95rem;">Súper cariñoso y rápido para responder mensajes, pero <b>완전 어장관리</b> (le da like y coquetea con todas).</p>
+              </div>
+              <div>
+                <span id="d2-count-b" style="font-weight: 800; font-size: 0.85rem; color: var(--bora-pastel);">0 votos</span>
+                <div class="debate-meter"><div class="debate-meter-fill" id="d2-bar-b" style="width: 50%;"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TAB 4: SOUNDBOARD INTERACTIVO -->
+    <section id="soundboard" class="tab-content">
+      <div class="holo-card">
+        <span class="sticker sticker-pink">Instant Reactions</span>
+        <h2 class="section-title">
+          <i data-lucide="radio" style="color: var(--pink-neon);"></i>
+          Fan Soundboard & Reacciones en Vivo (수다방)
+        </h2>
+        <p style="color: #cbd5e1; font-size: 0.9rem;">
+          Haz clic en cualquier botón durante los debates o al escuchar las anécdotas de tus compañeros para reaccionar como un verdadero nativo de internet coreano:
+        </p>
+
+        <div class="soundboard-grid">
+          <button class="sound-btn" onclick="triggerFanReaction('대박!', 'sfx-cheer')">
+            <span class="sound-emoji">😱</span>
+            <span class="sound-label">대박!</span>
+            <span class="sound-sub">¡Qué locura / Épico!</span>
+          </button>
+
+          <button class="sound-btn" onclick="triggerFanReaction('헐...', 'sfx-gasp')">
+            <span class="sound-emoji">🫨</span>
+            <span class="sound-label">헐...</span>
+            <span class="sound-sub">No puede ser...</span>
+          </button>
+
+          <button class="sound-btn" onclick="triggerFanReaction('심쿵!', 'sfx-heart')">
+            <span class="sound-emoji">💓</span>
+            <span class="sound-label">심쿵!</span>
+            <span class="sound-sub">Flechazo al corazón</span>
+          </button>
+
+          <button class="sound-btn" onclick="triggerFanReaction('라이브 찢었다!', 'sfx-shred')">
+            <span class="sound-emoji">🔥</span>
+            <span class="sound-label">찢었다!</span>
+            <span class="sound-sub">Rompió el escenario</span>
+          </button>
+
+          <button class="sound-btn" onclick="triggerFanReaction('그니까!', 'sfx-ding')">
+            <span class="sound-emoji">🤝</span>
+            <span class="sound-label">그니까!</span>
+            <span class="sound-sub">¡Exacto! / ¡Te digo!</span>
+          </button>
+
+          <button class="sound-btn" onclick="triggerFanReaction('미쳤어 진짜!', 'sfx-crazy')">
+            <span class="sound-emoji">🤯</span>
+            <span class="sound-label">미쳤어!</span>
+            <span class="sound-sub">¡Está demente!</span>
+          </button>
+
+          <button class="sound-btn" onclick="triggerFanReaction('꺄악!', 'sfx-scream')">
+            <span class="sound-emoji">🎉</span>
+            <span class="sound-label">꺄악~!</span>
+            <span class="sound-sub">Grito de fanboy/fangirl</span>
+          </button>
+
+          <button class="sound-btn" onclick="triggerFanReaction('멘붕 왔어...', 'sfx-fail')">
+            <span class="sound-emoji">🫠</span>
+            <span class="sound-label">멘붕...</span>
+            <span class="sound-sub">Colapso mental</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast">¡Voto registrado! 💜</div>
+
+  <script>
+    // Lucide Icons initialization
+    lucide.createIcons();
+
+    // Tab Navigation System
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+      
+      const targetTab = document.getElementById(tabId);
+      if (targetTab) {
+        targetTab.classList.add('active');
+      }
+
+      const activeBtn = Array.from(document.querySelectorAll('.tab-nav button')).find(
+        btn => btn.getAttribute('onclick').includes(tabId)
+      );
+      if (activeBtn) activeBtn.classList.add('active');
+    }
+
+    // Text to Speech for Korean
+    function speakKorean(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'ko-KR';
+        utterance.rate = 0.95;
+        window.speechSynthesis.speak(utterance);
+      }
+    }
+
+    // Web Audio Synthesizer (SFX sin dependencias externas)
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    function playSfx(type) {
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      const now = audioCtx.currentTime;
+
+      if (type === 'pop' || type === 'sfx-ding') {
+        osc.frequency.setValueAtTime(587.33, now); // D5
+        osc.frequency.exponentialRampToValueAtTime(880, now + 0.15); // A5
+        gain.gain.setValueAtTime(0.3, now);
+        gain.gain.linearRampToValueAtTime(0.01, now + 0.2);
+        osc.start(now);
+        osc.stop(now + 0.2);
+      } else if (type === 'sfx-heart') {
+        osc.frequency.setValueAtTime(130, now);
+        osc.frequency.exponentialRampToValueAtTime(70, now + 0.1);
+        gain.gain.setValueAtTime(0.5, now);
+        gain.gain.linearRampToValueAtTime(0.01, now + 0.25);
+        osc.start(now);
+        osc.stop(now + 0.25);
+      } else if (type === 'sfx-shred' || type === 'sfx-cheer' || type === 'sfx-scream') {
+        // Arpegio victorioso
+        [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
+          const subOsc = audioCtx.createOscillator();
+          const subGain = audioCtx.createGain();
+          subOsc.connect(subGain);
+          subGain.connect(audioCtx.destination);
+          subOsc.frequency.setValueAtTime(freq, now + idx * 0.06);
+          subGain.gain.setValueAtTime(0.2, now + idx * 0.06);
+          subGain.gain.linearRampToValueAtTime(0.001, now + idx * 0.06 + 0.2);
+          subOsc.start(now + idx * 0.06);
+          subOsc.stop(now + idx * 0.06 + 0.2);
+        });
+      } else {
+        // Fallback tone
+        osc.frequency.setValueAtTime(440, now);
+        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.linearRampToValueAtTime(0.01, now + 0.15);
+        osc.start(now);
+        osc.stop(now + 0.15);
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.innerText = msg;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 1800);
+    }
+
+    // Trigger Fan Reaction
+    function triggerFanReaction(koreanText, sfx) {
+      playSfx(sfx);
+      speakKorean(koreanText);
+      showToast(`📢 ${koreanText}`);
+      confetti({
+        particleCount: 25,
+        spread: 60,
+        origin: { y: 0.8 },
+        colors: ['#ff0080', '#7928ca', '#00f0ff']
+      });
+    }
+
+    // DINÁMICA 1: BIAS WORLD CUP DATA & LOGIC
+    const worldCupMatches = [
+      {
+        a: { name: '정국 (Jungkook)', tag: '«라이브 찢는 황금막내»', icon: '🎤' },
+        b: { name: '차은우 (Cha Eun-woo)', tag: '«비주얼 미친 얼굴천재»', icon: '✨' },
+        template: '«솔직히 비주얼은 은우인데, 라이브는 정국이가 찢었잖아!»'
+      },
+      {
+        a: { name: '한소희 (Han So-hee)', tag: '«퇴폐미 & 직진녀 매력»', icon: '🖤' },
+        b: { name: '아이유 (IU)', tag: '«국민 여동생 & 작사 신»', icon: '👑' },
+        template: '«소희는 완전 직진녀 스타일이고, 아이유는 케미 요정이야!»'
+      },
+      {
+        a: { name: '선재 (Byeon Woo-seok)', tag: '«15년 순애보 직진남»', icon: '🏊‍♂️' },
+        b: { name: '구원 (Lee Jun-ho)', tag: '«츤데레 본부장 재벌»', icon: '💼' },
+        template: '«밀당하는 사람보다 무조건 선재 같은 직진남이 답이지!»'
+      },
+      {
+        a: { name: '최애 포카 뽑기', tag: '«앨범 까자마자 영접»', icon: '🃏' },
+        b: { name: '피켓팅 1열 성공', tag: '«무대 바로 코앞 명당»', icon: '🎫' },
+        template: '«포카도 대박인데, 피켓팅 1열은 평생 성덕 인증이잖아!»'
+      }
+    ];
+
+    let currentMatchIndex = 0;
+
+    function renderMatch(idx) {
+      const m = worldCupMatches[idx];
+      document.getElementById('wc-name-a').innerText = m.a.name;
+      document.getElementById('wc-tag-a').innerText = m.a.tag;
+      document.getElementById('wc-img-a').innerText = m.a.icon;
+
+      document.getElementById('wc-name-b').innerText = m.b.name;
+      document.getElementById('wc-tag-b').innerText = m.b.tag;
+      document.getElementById('wc-img-b').innerText = m.b.icon;
+
+      document.getElementById('wc-speech-template').innerText = m.template;
+    }
+
+    function nextWorldCupMatch() {
+      currentMatchIndex = (currentMatchIndex + 1) % worldCupMatches.length;
+      renderMatch(currentMatchIndex);
+      playSfx('pop');
+    }
+
+    function voteBias(choice) {
+      playSfx('sfx-cheer');
+      confetti({
+        particleCount: 50,
+        spread: 70,
+        origin: { y: 0.6 },
+        colors: ['#7928ca', '#ff0080']
+      });
+      const name = choice === 'A' 
+        ? worldCupMatches[currentMatchIndex].a.name 
+        : worldCupMatches[currentMatchIndex].b.name;
+      showToast(`💜 ¡Votaste por ${name}!`);
+    }
+
+    // DINÁMICA 2: STORYTELLING SLOT MACHINE
+    const storyData = {
+      who: [
+        { kr: '전남친', es: 'Mi ex novio' },
+        { kr: '동아리 선배', es: 'El senior del club escolar' },
+        { kr: '최애 닮은 사람', es: 'Alguien idéntico a mi bias' },
+        { kr: '썸남', es: 'El vato con el que me mensajeo' },
+        { kr: '엄친아', es: 'El hijo perfecto de la amiga de mamá' }
+      ],
+      where: [
+        { kr: '홍대 콘서트장', es: 'Concierto en Hongdae' },
+        { kr: '동네 편의점', es: 'En la tienda de conveniencia' },
+        { kr: '지하철 막차', es: 'Último metro de la noche' },
+        { kr: '인생네컷 부스', es: 'Cabina de fotitos coreanas' },
+        { kr: '올리브영 세일 날', es: 'Tienda Olive Young en rebajas' }
+      ],
+      what: [
+        { kr: '눈 마주침', es: 'Cruzamos miradas fijas' },
+        { kr: '어장관리 들킴', es: 'Lo cacharon coqueteando con otra' },
+        { kr: '포카 떨어뜨림', es: 'Se le cayó una photocard al piso' },
+        { kr: '갑자기 번호 물어봄', es: 'Me pidió el número de la nada' },
+        { kr: '내 카톡 읽씹함', es: 'Me dejó en visto descaradamente' }
+      ]
+    };
+
+    function spinStorySlots() {
+      playSfx('pop');
+      const boxWho = document.getElementById('slot-who');
+      const boxWhere = document.getElementById('slot-where');
+      const boxWhat = document.getElementById('slot-what');
+
+      boxWho.classList.add('shuffling');
+      boxWhere.classList.add('shuffling');
+      boxWhat.classList.add('shuffling');
+
+      let counter = 0;
+      const interval = setInterval(() => {
+        const randWho = storyData.who[Math.floor(Math.random() * storyData.who.length)];
+        const randWhere = storyData.where[Math.floor(Math.random() * storyData.where.length)];
+        const randWhat = storyData.what[Math.floor(Math.random() * storyData.what.length)];
+
+        document.getElementById('slot-who-kr').innerText = randWho.kr;
+        document.getElementById('slot-who-es').innerText = randWho.es;
+        document.getElementById('slot-where-kr').innerText = randWhere.kr;
+        document.getElementById('slot-where-es').innerText = randWhere.es;
+        document.getElementById('slot-what-kr').innerText = randWhat.kr;
+        document.getElementById('slot-what-es').innerText = randWhat.es;
+
+        counter++;
+        if (counter > 10) {
+          clearInterval(interval);
+          boxWho.classList.remove('shuffling');
+          boxWhere.classList.remove('shuffling');
+          boxWhat.classList.remove('shuffling');
+          playSfx('sfx-ding');
+
+          // Update hints
+          document.getElementById('hint-where').innerText = document.getElementById('slot-where-kr').innerText;
+          document.getElementById('hint-who').innerText = document.getElementById('slot-who-kr').innerText;
+          document.getElementById('hint-what').innerText = document.getElementById('slot-what-kr').innerText;
+        }
+      }, 70);
+    }
+
+    // DINÁMICA 3: DEBATE VOTING SYSTEM
+    const debateScores = {
+      d1: { a: 14, b: 18 },
+      d2: { a: 9, b: 23 }
+    };
+
+    function voteDebate(dilemmaNum, option) {
+      playSfx('pop');
+      const key = 'd' + dilemmaNum;
+      if (option === 'A') debateScores[key].a++;
+      else debateScores[key].b++;
+
+      // UI updates
+      const total = debateScores[key].a + debateScores[key].b;
+      const pctA = Math.round((debateScores[key].a / total) * 100);
+      const pctB = 100 - pctA;
+
+      document.getElementById(`${key}-count-a`).innerText = `${debateScores[key].a} votos (${pctA}%)`;
+      document.getElementById(`${key}-count-b`).innerText = `${debateScores[key].b} votos (${pctB}%)`;
+
+      document.getElementById(`${key}-bar-a`).style.width = pctA + '%';
+      document.getElementById(`${key}-bar-b`).style.width = pctB + '%';
+
+      document.getElementById(`${key}-opt-a`).classList.toggle('selected', option === 'A');
+      document.getElementById(`${key}-opt-b`).classList.toggle('selected', option === 'B');
+
+      showToast(`🔥 ¡Voto sumado al Debate ${dilemmaNum}!`);
+    }
+
+    // Inicializar visuales iniciales de debate
+    voteDebate(1, null);
+    voteDebate(2, null);
+  </script>
+</body>
+</html>
