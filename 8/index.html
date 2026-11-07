@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>편의점 털기! 🏪🍜 - K-Food Hacks & 꿀조합</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            convi: {
+              bg: '#0a0d14',
+              card: '#121722',
+              cardLight: '#182030',
+              border: '#232d42',
+              cuPurple: '#7928ca',
+              cuGreen: '#00d084',
+              gsBlue: '#00a3ff',
+              ramyeonRed: '#ff334b',
+              cheeseYellow: '#ffbe1a',
+              pouchBlue: '#38bdf8'
+            }
+          },
+          boxShadow: {
+            'neon-ramyeon': '0 0 30px -5px rgba(255, 51, 75, 0.35)',
+            'neon-convi': '0 0 30px -5px rgba(0, 208, 132, 0.25)',
+            'neon-gs': '0 0 30px -5px rgba(0, 163, 255, 0.25)'
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Pretendard Korean Font -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    body {
+      font-family: "Pretendard", system-ui, sans-serif;
+      background-color: #0a0d14;
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(121, 40, 202, 0.18) 0px, transparent 45%),
+        radial-gradient(at 100% 0%, rgba(0, 163, 255, 0.15) 0px, transparent 45%),
+        radial-gradient(at 50% 100%, rgba(255, 51, 75, 0.12) 0px, transparent 50%);
+      background-attachment: fixed;
+    }
+    .slide { display: none; opacity: 0; transition: opacity 0.22s ease-in-out; }
+    .slide.active { display: flex; opacity: 1; }
+    .custom-scrollbar::-webkit-scrollbar { width: 5px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #121722; border-radius: 8px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #26334d; border-radius: 8px; }
+  </style>
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col justify-between selection:bg-convi-ramyeonRed selection:text-white">
+
+  <!-- ================= TOP BAR ================= -->
+  <header class="w-full px-4 sm:px-8 py-3.5 border-b border-convi-border bg-convi-bg/90 backdrop-blur-md sticky top-0 z-40 flex items-center justify-between shadow-sm">
+    <div class="flex items-center gap-3">
+      <a href="/kkirikkiri/" class="p-2 rounded-2xl bg-convi-card hover:bg-slate-800 text-slate-300 hover:text-white border border-convi-border transition flex items-center gap-1.5 text-xs font-bold" title="Volver al Hub">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        <span class="hidden sm:inline">Hub 끼리끼ri</span>
+      </a>
+      <div>
+        <h1 class="text-base font-black text-white flex items-center gap-2">
+          편의점 털기! 
+          <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-convi-cuGreen/20 text-convi-cuGreen border border-convi-cuGreen/30">
+            🏪 24/7 K-Food Hacks
+          </span>
+        </h1>
+        <p class="text-xs text-slate-400">Combos Virales (꿀조합), Hangang Ramyeon & Debates</p>
+      </div>
+    </div>
+
+    <!-- Píldoras de Navegación -->
+    <div class="hidden lg:flex items-center gap-1.5 bg-convi-card p-1 rounded-2xl border border-convi-border text-xs font-bold">
+      <button onclick="goToSlide(0)" class="convi-nav-pill px-3 py-1.5 rounded-xl transition bg-convi-cuGreen text-slate-950 font-black shadow-sm">1. Antojos 2 A.M.</button>
+      <button onclick="goToSlide(1)" class="convi-nav-pill px-3 py-1.5 rounded-xl transition text-slate-400 hover:text-white">2. Escáner de Snacks</button>
+      <button onclick="goToSlide(2)" class="convi-nav-pill px-3 py-1.5 rounded-xl transition text-slate-400 hover:text-white">3. Laboratorio 꿀조합</button>
+      <button onclick="goToSlide(3)" class="convi-nav-pill px-3 py-1.5 rounded-xl transition text-slate-400 hover:text-white">4. Guerras Gastronómicas</button>
+      <button onclick="goToSlide(4)" class="convi-nav-pill px-3 py-1.5 rounded-xl transition text-slate-400 hover:text-white">5. Roleplay Convi</button>
+    </div>
+
+    <span id="slideIndicator" class="text-xs font-mono font-black bg-convi-card text-convi-cheeseYellow px-3.5 py-1.5 rounded-xl border border-convi-border">
+      1 / 5
+    </span>
+  </header>
+
+  <!-- ================= CONTENEDOR PRINCIPAL ================= -->
+  <main class="flex-1 max-w-6xl w-full mx-auto p-3.5 sm:p-6 flex items-center justify-center relative">
+
+    <!-- ================= SLIDE 1: EL ANTOJO DE LAS 2 A.M. ================= -->
+    <section class="slide active flex-col items-center space-y-5 w-full py-2">
+      <div class="text-center space-y-1">
+        <span class="text-xs font-black text-convi-cheeseYellow bg-convi-cheeseYellow/15 px-3.5 py-1 rounded-full uppercase border border-convi-cheeseYellow/30">
+          🌙 야식 타임 (Snack Nocturno)
+        </span>
+        <h2 class="text-3xl sm:text-5xl font-black text-white">
+          "새벽 2시에 라면 땡길 때!"
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-400 max-w-xl mx-auto">
+          Aprende el verbo rey del hambre espontánea: <strong class="text-convi-ramyeonRed">땡기다 (Ttaeng-gi-da)</strong> = tener un antojo irresistible.
+        </p>
+      </div>
+
+      <!-- Tarjeta Principal del Antojo -->
+      <div class="w-full max-w-3xl bg-convi-card border-2 border-convi-border rounded-3xl p-6 sm:p-8 shadow-neon-ramyeon space-y-5">
+        <div class="flex items-center justify-between border-b border-convi-border pb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">🍜</span>
+            <div>
+              <p class="text-xs font-mono font-bold text-convi-ramyeonRed uppercase">Fórmula de Antojo Callejero:</p>
+              <h3 class="text-lg font-black text-white">«나 오늘 [Comida] 완전 땡겨!»</h3>
+            </div>
+          </div>
+          <button onclick="speakKorean('나 오늘 매운 라면 완전 땡겨!')" class="p-2.5 bg-convi-cardLight hover:bg-slate-700 text-convi-cheeseYellow rounded-xl border border-convi-border transition flex items-center gap-1.5 text-xs font-bold">
+            <i data-lucide="volume-2" class="w-4 h-4"></i> Oír frase
+          </button>
+        </div>
+
+        <!-- Botones de Antojos Rápidos -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs font-bold">
+          <button onclick="setCraving('라면', 'Ramyeon bien picoso')" class="p-3 bg-convi-bg hover:bg-convi-ramyeonRed/15 border border-convi-border hover:border-convi-ramyeonRed rounded-2xl text-center transition">
+            <span class="text-3xl block mb-1">🔥</span>
+            <p class="text-white">라면 (Ramyeon)</p>
+            <p class="text-[10px] text-slate-400">Picoso caliente</p>
+          </button>
+
+          <button onclick="setCraving('삼각김밥', 'Onigiri / Triangulito de arroz')" class="p-3 bg-convi-bg hover:bg-convi-cuGreen/15 border border-convi-border hover:border-convi-cuGreen rounded-2xl text-center transition">
+            <span class="text-3xl block mb-1">🍙</span>
+            <p class="text-white">삼각김밥 (Samgak)</p>
+            <p class="text-[10px] text-slate-400">Atún con mayo</p>
+          </button>
+
+          <button onclick="setCraving('얼음컵 음료', 'Bebida en bolsa con vaso de hielo')" class="p-3 bg-convi-bg hover:bg-convi-pouchBlue/15 border border-convi-border hover:border-convi-pouchBlue rounded-2xl text-center transition">
+            <span class="text-3xl block mb-1">🧊</span>
+            <p class="text-white">얼음컵 (Pouch + Ice)</p>
+            <p class="text-[10px] text-slate-400">Café o té helado</p>
+          </button>
+
+          <button onclick="setCraving('바나나우유', 'Leche de plátano clásica')" class="p-3 bg-convi-bg hover:bg-convi-cheeseYellow/15 border border-convi-border hover:border-convi-cheeseYellow rounded-2xl text-center transition">
+            <span class="text-3xl block mb-1">🍌</span>
+            <p class="text-white">바나나우유</p>
+            <p class="text-[10px] text-slate-400">Dulce icónico</p>
+          </button>
+        </div>
+
+        <!-- Banner Generado -->
+        <div class="bg-convi-bg p-4 rounded-2xl border-2 border-convi-ramyeonRed/40 text-center space-y-1">
+          <p class="text-[10px] font-mono text-slate-400 uppercase">Tu Frase para invitar a tu amigo en Banmal:</p>
+          <h4 id="cravingSentenceKr" class="text-xl sm:text-2xl font-black text-convi-ramyeonRed">
+            "야, 나 지금 <span id="cravingItem" class="underline text-convi-cheeseYellow">라면</span> 완전 땡겨! 편의점 털러 가자!"
+          </h4>
+          <p id="cravingSentenceEs" class="text-xs text-slate-400 italic">
+            "Oye, ¡se me antoja cañón un ramyeon ahorita! ¡Vamos a asaltar la tienda de conveniencia!"
+          </p>
+        </div>
+
+        <!-- Hack del Río Han -->
+        <div class="p-3.5 bg-gradient-to-r from-convi-cardLight to-convi-bg rounded-2xl border border-convi-border flex items-center justify-between text-xs">
+          <div class="flex items-center gap-2.5">
+            <span class="text-2xl">🌊</span>
+            <div>
+              <p class="font-black text-white">한강 라면 (Hangang Ramyeon):</p>
+              <p class="text-slate-400 text-[11px]">En el río Han el ramyeon se cocina en charolas de aluminio en máquinas de inducción.</p>
+            </div>
+          </div>
+          <button onclick="speakKorean('한강 가서 라면 먹자!')" class="px-3 py-1.5 bg-convi-gsBlue/20 text-convi-gsBlue border border-convi-gsBlue/30 hover:bg-convi-gsBlue/30 font-bold rounded-xl transition">
+            «한강 가서 라면 먹자!»
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 2: ESCÁNER DE SNACKS & SABORES ================= -->
+    <section class="slide flex-col items-center space-y-4 w-full py-1">
+      <div class="text-center space-y-1">
+        <span class="text-xs font-black text-convi-cuGreen bg-convi-cuGreen/15 px-3.5 py-1 rounded-full uppercase border border-convi-cuGreen/30">
+          🔍 편의점 바코드 스캐너
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black text-white">
+          Vocabulario de Supervivencia en la Tienda
+        </h2>
+        <p class="text-xs text-slate-400">Toca cada producto para escanear su sabor y modismo en coreano.</p>
+      </div>
+
+      <div class="w-full max-w-5xl grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+        
+        <!-- Lista de Snacks Izquierda -->
+        <div class="md:col-span-6 bg-convi-card border border-convi-border rounded-3xl p-4 space-y-2.5 max-h-[420px] overflow-y-auto custom-scrollbar">
+          
+          <button onclick="scanProduct(0)" class="snack-item w-full p-3 bg-convi-bg hover:bg-convi-cardLight border border-convi-border rounded-2xl text-left transition flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="text-2xl">🍙</span>
+              <div>
+                <p class="font-black text-white text-sm">참치마요 삼각김밥</p>
+                <p class="text-[10px] text-slate-400">Atún con mayonesa (El más vendido)</p>
+              </div>
+            </div>
+            <span class="text-[10px] font-mono font-bold text-convi-cuGreen bg-convi-cuGreen/10 px-2 py-0.5 rounded-lg">단짠단짠</span>
+          </button>
+
+          <button onclick="scanProduct(1)" class="snack-item w-full p-3 bg-convi-bg hover:bg-convi-cardLight border border-convi-border rounded-2xl text-left transition flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="text-2xl">🧀</span>
+              <div>
+                <p class="font-black text-white text-sm">스트링 치즈 (Queso Oaxaca / String)</p>
+                <p class="text-[10px] text-slate-400">El ingrediente comodín para derretir</p>
+              </div>
+            </div>
+            <span class="text-[10px] font-mono font-bold text-convi-cheeseYellow bg-convi-cheeseYellow/10 px-2 py-0.5 rounded-lg">치즈 토핑</span>
+          </button>
+
+          <button onclick="scanProduct(2)" class="snack-item w-full p-3 bg-convi-bg hover:bg-convi-cardLight border border-convi-border rounded-2xl text-left transition flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="text-2xl">🌭</span>
+              <div>
+                <p class="font-black text-white text-sm">핫바 / 프랑크 소시지</p>
+                <p class="text-[10px] text-slate-400">Salchicha de palo gigante lista para microondas</p>
+              </div>
+            </div>
+            <span class="text-[10px] font-mono font-bold text-convi-ramyeonRed bg-convi-ramyeonRed/10 px-2 py-0.5 rounded-lg">전자레인지</span>
+          </button>
+
+          <button onclick="scanProduct(3)" class="snack-item w-full p-3 bg-convi-bg hover:bg-convi-cardLight border border-convi-border rounded-2xl text-left transition flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="text-2xl">🧊</span>
+              <div>
+                <p class="font-black text-white text-sm">얼음컵 + 파우치 음료</p>
+                <p class="text-[10px] text-slate-400">El ritual de verter la bolsa en el hielo</p>
+              </div>
+            </div>
+            <span class="text-[10px] font-mono font-bold text-convi-pouchBlue bg-convi-pouchBlue/10 px-2 py-0.5 rounded-lg">시원해!</span>
+          </button>
+
+          <button onclick="scanProduct(4)" class="snack-item w-full p-3 bg-convi-bg hover:bg-convi-cardLight border border-convi-border rounded-2xl text-left transition flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="text-2xl">🌶️</span>
+              <div>
+                <p class="font-black text-white text-sm">불닭볶음면 (Buldak)</p>
+                <p class="text-[10px] text-slate-400">El reto picante más famoso de Corea</p>
+              </div>
+            </div>
+            <span class="text-[10px] font-mono font-bold text-convi-ramyeonRed bg-convi-ramyeonRed/10 px-2 py-0.5 rounded-lg">맵찔이 금지</span>
+          </button>
+        </div>
+
+        <!-- Ficha de Escáner Derecha -->
+        <div class="md:col-span-6 bg-gradient-to-b from-convi-card to-convi-cardLight border-2 border-convi-border rounded-3xl p-5 space-y-3.5 shadow-neon-convi">
+          <div class="flex items-center justify-between border-b border-convi-border pb-3">
+            <span id="scanBadge" class="text-xs font-mono font-black text-convi-cuGreen bg-convi-cuGreen/15 px-3 py-1 rounded-xl uppercase">
+              BEEP! 01 ESCANEADO
+            </span>
+            <button onclick="speakKorean(currentScanned.kr)" class="flex items-center gap-1.5 text-xs font-bold text-convi-cheeseYellow bg-convi-bg border border-convi-border px-3 py-1.5 rounded-xl transition hover:bg-slate-800">
+              <i data-lucide="volume-2" class="w-4 h-4"></i> Escuchar
+            </button>
+          </div>
+
+          <div>
+            <span class="text-[10px] text-slate-400 uppercase font-mono font-bold">Nombre del Snack:</span>
+            <h3 id="scanNameKr" class="text-2xl font-black text-white leading-tight mt-0.5">참치마요 삼각김밥</h3>
+            <p id="scanNameEs" class="text-xs font-bold text-convi-cuGreen mt-0.5">Triángulo de Arroz con Atún y Mayonesa</p>
+          </div>
+
+          <div class="bg-convi-bg p-3.5 rounded-2xl border border-convi-border space-y-1.5 text-xs">
+            <p class="text-[10px] font-bold text-convi-cheeseYellow uppercase">🔥 Concepto de Sabor Coreano:</p>
+            <p id="scanFlavorConcept" class="text-slate-300 leading-relaxed">
+              <strong>단짠단짠 (Dan-jjan-dan-jjan):</strong> Dulce + Salado + Dulce + Salado en bucle infinito. La combinación más adictiva de la gastronomía coreana.
+            </p>
+          </div>
+
+          <div class="p-3 bg-convi-bg rounded-2xl border border-convi-border space-y-1 text-xs">
+            <p class="text-[10px] font-mono text-slate-400 uppercase">Tip Callejero:</p>
+            <p id="scanStreetTip" class="text-slate-300 font-medium">
+              Si lo metes al microondas del GS25 exactamente <strong>20 segundos</strong>, el arroz queda calientito y el alga crujiente.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 3: LABORATORIO DE 꿀조합 (COMBOS VIRALES) ================= -->
+    <section class="slide flex-col items-center space-y-4 w-full py-1">
+      <div class="text-center space-y-1">
+        <span class="text-xs font-black text-convi-ramyeonRed bg-convi-ramyeonRed/15 px-3.5 py-1 rounded-full uppercase border border-convi-ramyeonRed/30">
+          🧪 꿀조합 연구소 (Hacks de Chef en el CU)
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black text-white">
+          "이 조합 진짜 미쳤어!" (¡Esta mezcla es irreal!)
+        </h2>
+        <p class="text-xs text-slate-400"><strong>꿀조합 (Ggul-jo-hap)</strong> = Mezcla de miel / combinación perfecta de ingredientes.</p>
+      </div>
+
+      <div class="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-4">
+        
+        <!-- Receta 1: El Combo Mark (마크 정식) -->
+        <div class="bg-convi-card border-2 border-convi-border hover:border-convi-cheeseYellow rounded-3xl p-5 space-y-3.5 shadow-sm transition">
+          <div class="flex items-center justify-between border-b border-convi-border pb-2.5">
+            <span class="text-xs font-black text-convi-cheeseYellow uppercase">👑 Leyenda de Internet</span>
+            <span class="text-xs font-mono font-bold text-slate-400">~6,500 KRW</span>
+          </div>
+
+          <div class="space-y-1">
+            <h3 class="text-xl font-black text-white">마크 정식 (El Combo Mark)</h3>
+            <p class="text-xs text-slate-400">Inventado por una fan para hacer viral a Mark de GOT7/NCT.</p>
+          </div>
+
+          <div class="bg-convi-bg p-3 rounded-2xl border border-convi-border text-xs space-y-1 text-slate-300">
+            <p>1. Cocinas el <strong>불닭볶음면</strong> (o ramyeon de espagueti).</p>
+            <p>2. Le agregas <strong>떡볶이</strong> instantáneo ya cocinado.</p>
+            <p>3. Picas una salchicha <strong>핫바</strong> encima.</p>
+            <p>4. Cubres con <strong>스트링치즈</strong> y al micro 1 minuto.</p>
+          </div>
+
+          <button onclick="speakKorean('마크 정식 진짜 미쳤어! 꼭 먹어봐!')" class="w-full py-2.5 bg-convi-cheeseYellow hover:bg-amber-400 text-slate-950 font-black text-xs rounded-xl transition flex items-center justify-center gap-1.5 shadow-sm">
+            <i data-lucide="volume-2" class="w-4 h-4"></i> «마크 정식 진짜 미쳤어!»
+          </button>
+        </div>
+
+        <!-- Receta 2: El Volcán Buldak-Samgak (불닭 참치마요 밥) -->
+        <div class="bg-convi-card border-2 border-convi-border hover:border-convi-ramyeonRed rounded-3xl p-5 space-y-3.5 shadow-sm transition">
+          <div class="flex items-center justify-between border-b border-convi-border pb-2.5">
+            <span class="text-xs font-black text-convi-ramyeonRed uppercase">🔥 El Rescate del Picante</span>
+            <span class="text-xs font-mono font-bold text-slate-400">~4,200 KRW</span>
+          </div>
+
+          <div class="space-y-1">
+            <h3 class="text-xl font-black text-white">불닭 삼각김밥 볶음밥</h3>
+            <p class="text-xs text-slate-400">Para los que aman el Buldak pero son medio 맵찔이.</p>
+          </div>
+
+          <div class="bg-convi-bg p-3 rounded-2xl border border-convi-border text-xs space-y-1 text-slate-300">
+            <p>1. Comes la mitad del <strong>불닭볶음면</strong>.</p>
+            <p>2. Con los fideos restantes y la salsa, aplastas un <strong>참치마요 삼각김밥</strong>.</p>
+            <p>3. Revuelves todo con queso o huevo cocido.</p>
+            <p>4. La mayonesa neutraliza el picante al 100%.</p>
+          </div>
+
+          <button onclick="speakKorean('불닭에 참치마요 넣으면 진짜 꿀맛이야!')" class="w-full py-2.5 bg-convi-ramyeonRed hover:bg-rose-600 text-white font-black text-xs rounded-xl transition flex items-center justify-center gap-1.5 shadow-sm">
+            <i data-lucide="volume-2" class="w-4 h-4"></i> «진짜 꿀맛이야!» (Sabe a gloria)
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Vocabulario Clave -->
+      <div class="w-full max-w-4xl bg-convi-cardLight/70 p-3 rounded-2xl border border-convi-border flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span class="text-slate-300">🍯 <strong>꿀맛 (Ggul-mat):</strong> Sabor a miel / Delicioso.</span>
+        <span class="text-slate-300">🌶️ <strong>맵찔이 (Maep-jjir-i):</strong> El que no tolera el picante.</span>
+        <button onclick="speakKorean('나 맵찔이라 치즈 꼭 넣어야 돼!')" class="text-convi-cheeseYellow hover:underline font-bold">
+          «나 맵찔이라 치즈 꼭 넣어야 돼!»
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 4: GUERRAS CIVILES GASTRONÓMICAS ================= -->
+    <section class="slide flex-col items-center space-y-4 w-full py-1">
+      <div class="text-center space-y-1">
+        <span class="text-xs font-black text-convi-gsBlue bg-convi-gsBlue/15 px-3.5 py-1 rounded-full uppercase border border-convi-gsBlue/30">
+          ⚔️ 한국인의 최대 논쟁 (Guerras de Comida)
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black text-white">
+          Elige bando y defiéndelo en Banmal
+        </h2>
+        <p class="text-xs text-slate-400">En Corea no hay punto medio en estos dos debates nacionales.</p>
+      </div>
+
+      <div class="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-4">
+        
+        <!-- Debate 1: 부먹 vs 찍먹 (Tangsuyuk) -->
+        <div class="bg-convi-card border-2 border-convi-border rounded-3xl p-5 space-y-3.5">
+          <div class="flex items-center justify-between border-b border-convi-border pb-2">
+            <span class="text-xs font-black text-convi-cheeseYellow uppercase">Debate 1: 탕수육 (Tangsuyuk)</span>
+            <span class="text-[10px] text-slate-400">¿Cómo va la salsa dulce?</span>
+          </div>
+
+          <h3 class="text-base font-black text-white text-center">부먹파 (Bañado) vs 찍먹파 (Sopeado)</h3>
+
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <button onclick="voteFoodWar('bumuk')" class="p-3 bg-convi-bg hover:bg-slate-800 border-2 border-convi-border hover:border-convi-ramyeonRed rounded-2xl text-left transition space-y-1">
+              <span class="text-xl">🌊</span>
+              <p class="font-black text-white">부먹 (Bu-meok)</p>
+              <p class="text-[10px] text-slate-400">Verter toda la salsa encima de la carne frita.</p>
+            </button>
+
+            <button onclick="voteFoodWar('jjikmuk')" class="p-3 bg-convi-bg hover:bg-slate-800 border-2 border-convi-border hover:border-convi-cuGreen rounded-2xl text-left transition space-y-1">
+              <span class="text-xl">🥢</span>
+              <p class="font-black text-white">찍먹 (Jjik-meok)</p>
+              <p class="text-[10px] text-slate-400">Remojar cada pedazo para mantenerlo crujiente.</p>
+            </button>
+          </div>
+
+          <div class="bg-convi-bg p-2.5 rounded-xl border border-convi-border text-center">
+            <p id="bumukWarResult" class="text-xs font-bold text-convi-cuGreen">«당연히 바삭하게 찍먹이지!»</p>
+          </div>
+        </div>
+
+        <!-- Debate 2: 민초단 vs 반민초단 (Menta con Chocolate) -->
+        <div class="bg-convi-card border-2 border-convi-border rounded-3xl p-5 space-y-3.5">
+          <div class="flex items-center justify-between border-b border-convi-border pb-2">
+            <span class="text-xs font-black text-convi-cuGreen uppercase">Debate 2: 민트초코 (Mint-Choco)</span>
+            <span class="text-[10px] text-slate-400">¿Delicia o pasta de dientes?</span>
+          </div>
+
+          <h3 class="text-base font-black text-white text-center">민초단 (Amantes) vs 반민초단 (Haters)</h3>
+
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <button onclick="voteFoodWar('mincho')" class="p-3 bg-convi-bg hover:bg-slate-800 border-2 border-convi-border hover:border-convi-cuGreen rounded-2xl text-left transition space-y-1">
+              <span class="text-xl">🌿🍫</span>
+              <p class="font-black text-white">민초단 (Team Menta)</p>
+              <p class="text-[10px] text-slate-400">"¡Es fresco, dulce y delicioso!"</p>
+            </button>
+
+            <button onclick="voteFoodWar('antimincho')" class="p-3 bg-convi-bg hover:bg-slate-800 border-2 border-convi-border hover:border-convi-ramyeonRed rounded-2xl text-left transition space-y-1">
+              <span class="text-xl">🪥</span>
+              <p class="font-black text-white">반민초단 (Hater)</p>
+              <p class="text-[10px] text-slate-400">"¡Sabe a pasta de dientes con chocolate!"</p>
+            </button>
+          </div>
+
+          <div class="bg-convi-bg p-2.5 rounded-xl border border-convi-border text-center">
+            <p id="minchoWarResult" class="text-xs font-bold text-convi-cheeseYellow">«치약 맛 나는데 왜 먹어?!»</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Frases en Pantalla -->
+      <div class="w-full max-w-4xl bg-convi-card p-3 rounded-2xl border border-convi-border text-xs flex justify-between items-center">
+        <span class="font-bold text-slate-400">Grito de guerra:</span>
+        <button onclick="speakKorean('말도 안 돼! 당연히 찍먹이지!')" class="text-convi-ramyeonRed font-black hover:underline">
+          «말도 안 돼! 당연히 찍먹이지!» (¡No inventes! ¡Obvio es sopeado!)
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 5: ROLEPLAY DE LA TIENDA DE CONVENIENCIA ================= -->
+    <section class="slide flex-col items-center space-y-3.5 w-full py-1">
+      <div class="text-center space-y-1">
+        <span class="text-xs font-black text-convi-cheeseYellow bg-convi-cheeseYellow/15 px-3.5 py-1 rounded-full uppercase border border-convi-cheeseYellow/30">
+          🎭 롤플레잉 편의점 한 판
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black text-white">
+          Diálogo Real: Asaltando el CU a la 1:30 A.M.
+        </h2>
+      </div>
+
+      <div class="w-full max-w-3xl bg-convi-card border-2 border-convi-border rounded-3xl p-5 sm:p-6 shadow-neon-convi space-y-3.5">
+        
+        <!-- Línea 1 -->
+        <div class="p-3 bg-convi-bg rounded-2xl border border-convi-border flex items-start justify-between gap-3">
+          <div class="space-y-0.5">
+            <span class="text-[10px] font-black text-convi-cuGreen uppercase">👤 Amigo A:</span>
+            <p class="font-black text-white text-sm">«야, 나 불닭 먹을 건데 넌 뭐 먹을래?»</p>
+            <p class="text-xs text-slate-400 italic">"Oye, yo voy a comer Buldak, ¿tú qué quieres?"</p>
+          </div>
+          <button onclick="speakKorean('야, 나 불닭 먹을 건데 넌 뭐 먹을래?')" class="p-2 text-slate-400 hover:text-white bg-convi-card rounded-xl border border-convi-border transition">
+            <i data-lucide="volume-2" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Línea 2 -->
+        <div class="p-3 bg-convi-cardLight rounded-2xl border border-convi-border flex items-start justify-between gap-3">
+          <div class="space-y-0.5">
+            <span class="text-[10px] font-black text-convi-cheeseYellow uppercase">👤 Amigo B:</span>
+            <p class="font-black text-white text-sm">«난 맵찔이라 불닭은 무리고... 참치마요 삼각김밥에 컵라면 먹을래!»</p>
+            <p class="text-xs text-slate-400 italic">"Yo no aguanto el picante así que paso del Buldak... ¡me echo un triangulito de atún con ramyeon en vaso!"</p>
+          </div>
+          <button onclick="speakKorean('난 맵찔이라 불닭은 무리고... 참치마요 삼각김밥에 컵라면 먹을래!')" class="p-2 text-slate-400 hover:text-white bg-convi-card rounded-xl border border-convi-border transition">
+            <i data-lucide="volume-2" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Línea 3 -->
+        <div class="p-3 bg-convi-bg rounded-2xl border border-convi-border flex items-start justify-between gap-3">
+          <div class="space-y-0.5">
+            <span class="text-[10px] font-black text-convi-cuGreen uppercase">👤 Amigo A:</span>
+            <p class="font-black text-white text-sm">«오케이, 스트링 치즈도 2+1 행사하니까 치즈도 넣자. 내가 살게!»</p>
+            <p class="text-xs text-slate-400 italic">"De acuerdo, el queso está en promo de 2+1, así que metámosle queso. ¡Yo pago!"</p>
+          </div>
+          <button onclick="speakKorean('오케이, 스트링 치즈도 행사하니까 치즈도 넣자. 내가 살게!')" class="p-2 text-slate-400 hover:text-white bg-convi-card rounded-xl border border-convi-border transition">
+            <i data-lucide="volume-2" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Línea 4 -->
+        <div class="p-3 bg-convi-cardLight rounded-2xl border border-convi-border flex items-start justify-between gap-3">
+          <div class="space-y-0.5">
+            <span class="text-[10px] font-black text-convi-cheeseYellow uppercase">👤 Amigo B:</span>
+            <p class="font-black text-white text-sm">«대박! 그럼 난 얼음컵이랑 복숭아 아이스티 사 올게. 자리 잡아!»</p>
+            <p class="text-xs text-slate-400 italic">"¡Genial! Entonces yo compro los vasos de hielo y el té helado de durazno. ¡Aparta lugar afuera!"</p>
+          </div>
+          <button onclick="speakKorean('대박! 그럼 난 얼음컵이랑 아이스티 사 올게. 자리 잡아!')" class="p-2 text-slate-400 hover:text-white bg-convi-card rounded-xl border border-convi-border transition">
+            <i data-lucide="volume-2" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Promo Tip -->
+        <div class="p-2.5 bg-convi-bg rounded-xl border border-convi-border text-center text-xs">
+          <span class="text-convi-cuGreen font-bold">💡 2+1 (투플러스원):</span> La promoción más sagrada de las tiendas coreanas (compras 2 y te regalan 1).
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="w-full px-4 sm:px-8 py-3.5 border-t border-convi-border bg-convi-bg/90 backdrop-blur-md flex items-center justify-between sticky bottom-0 z-40">
+    <button onclick="prevSlide()" class="px-4 py-2 rounded-xl bg-convi-card hover:bg-slate-800 text-slate-300 text-xs font-bold border border-convi-border transition flex items-center gap-1.5">
+      <i data-lucide="arrow-left" class="w-4 h-4"></i> Anterior
+    </button>
+    <span class="text-xs text-slate-500 hidden sm:inline">Navega con flechas ← →</span>
+    <button onclick="nextSlide()" class="px-5 py-2 rounded-xl bg-gradient-to-r from-convi-cuGreen to-emerald-400 hover:opacity-90 text-slate-950 text-xs font-black shadow-neon-convi transition flex items-center gap-1.5">
+      Siguiente <i data-lucide="arrow-right" class="w-4 h-4"></i>
+    </button>
+  </footer>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    lucide.createIcons();
+
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const indicator = document.getElementById('slideIndicator');
+    const navPills = document.querySelectorAll('.convi-nav-pill');
+
+    function updateSlide() {
+      slides.forEach((s, idx) => s.classList.toggle('active', idx === currentSlide));
+      indicator.textContent = `${currentSlide + 1} / ${slides.length}`;
+      navPills.forEach((p, idx) => {
+        if (idx === currentSlide) {
+          p.className = "convi-nav-pill px-3 py-1.5 rounded-xl transition bg-convi-cuGreen text-slate-950 font-black shadow-sm";
+        } else {
+          p.className = "convi-nav-pill px-3 py-1.5 rounded-xl transition text-slate-400 hover:text-white";
+        }
+      });
+    }
+
+    function nextSlide() {
+      if (currentSlide < slides.length - 1) {
+        currentSlide++;
+        updateSlide();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        currentSlide--;
+        updateSlide();
+      }
+    }
+
+    function goToSlide(idx) {
+      currentSlide = idx;
+      updateSlide();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+    });
+
+    function speakKorean(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const clean = text.replace(/[«»!?,]/g, '');
+        const u = new SpeechSynthesisUtterance(clean);
+        u.lang = 'ko-KR';
+        u.rate = 0.94;
+        window.speechSynthesis.speak(u);
+      }
+    }
+
+    // Slide 1: Antojos
+    function setCraving(itemKr, itemEs) {
+      document.getElementById('cravingItem').textContent = itemKr;
+      document.getElementById('cravingSentenceKr').innerHTML = `"야, 나 지금 <span id="cravingItem" class="underline text-convi-cheeseYellow">${itemKr}</span> 완전 땡겨! 편의점 털러 가자!"`;
+      document.getElementById('cravingSentenceEs').textContent = `"Oye, ¡se me antoja cañón ${itemEs} ahorita! ¡Vamos a asaltar la tienda!"`;
+      speakKorean(`야, 나 지금 ${itemKr} 완전 땡겨! 편의점 가자!`);
+    }
+
+    // Slide 2: Escáner
+    const products = [
+      {
+        badge: "BEEP! 01 ESCANEADO",
+        kr: "참치마요 삼각김밥",
+        es: "Triángulo de Arroz con Atún y Mayonesa",
+        concept: "<strong>단짠단짠 (Dan-jjan-dan-jjan):</strong> Dulce + Salado + Dulce + Salado en bucle. La combinación más adictiva.",
+        tip: "Si lo metes al microondas del GS25 exactamente <strong>20 segundos</strong>, queda calientito y el alga crujiente."
+      },
+      {
+        badge: "BEEP! 02 ESCANEADO",
+        kr: "스트링 치즈",
+        es: "Queso Deshebrable en Barra",
+        concept: "<strong>치즈 추가 (Añadir queso):</strong> En Corea se deshebra encima de cualquier ramyeon hirviendo para derretirlo con el vapor.",
+        tip: "Ponlo 15 segundos en el microondas dentro de su empaque abierto para que quede elástico y cremoso."
+      },
+      {
+        badge: "BEEP! 03 ESCANEADO",
+        kr: "핫바 소시지",
+        es: "Salchicha en Vara de Conveniencia",
+        concept: "<strong>든든해 (Llenador):</strong> Proteína instantánea barata de madrugada.",
+        tip: "Las hay de sabor normal, queso adentro, o picante con jalapeño."
+      },
+      {
+        badge: "BEEP! 04 ESCANEADO",
+        kr: "얼음컵 파우치 음료",
+        es: "Bolsa de Bebida con Vaso de Hielo",
+        concept: "<strong>가성비 갑 (Relación calidad-precio suprema):</strong> Por menos de 2,000 KRW tienes un café helado o ade de durazno.",
+        tip: "Golpea un poco el vaso de hielo antes de abrirlo para que el líquido pase sin derramarse."
+      },
+      {
+        badge: "BEEP! 05 ESCANEADO",
+        kr: "불닭볶음면",
+        es: "Fideos Buldak Ultra Picantes",
+        concept: "<strong>스트레스 풀려 (Alivia el estrés):</strong> En Corea se come picante extremo para 'sudar el enojo o el cansancio'.",
+        tip: "Si eres 맵찔이, agrégale leche, queso o mayonesa para salvar tu estómago."
+      }
+    ];
+
+    let currentScanned = products[0];
+
+    function scanProduct(idx) {
+      currentScanned = products[idx];
+      document.getElementById('scanBadge').textContent = currentScanned.badge;
+      document.getElementById('scanNameKr').textContent = currentScanned.kr;
+      document.getElementById('scanNameEs').textContent = currentScanned.es;
+      document.getElementById('scanFlavorConcept').innerHTML = currentScanned.concept;
+      document.getElementById('scanStreetTip').innerHTML = currentScanned.tip;
+      speakKorean(currentScanned.kr);
+    }
+
+    // Slide 4: Guerras de comida
+    function voteFoodWar(type) {
+      if (type === 'bumuk') {
+        document.getElementById('bumukWarResult').textContent = "«부먹파: 소스가 고기에 스며들어야 찐이지!» (¡Bañado para que absorba el sabor!)";
+        speakKorean('부먹이 최고야!');
+      } else if (type === 'jjikmuk') {
+        document.getElementById('bumukWarResult').textContent = "«찍먹파: 바삭함이 생명인데 눅눅해지면 어떡해?!» (¡Sopeado para mantener lo crujiente!)";
+        speakKorean('당연히 찍먹이지!');
+      } else if (type === 'mincho') {
+        document.getElementById('minchoWarResult').textContent = "«민초단: 상쾌하고 달콤해서 매력 터져!» (¡Fresco y dulce, es perfecto!)";
+        speakKorean('민초단 손들어!');
+      } else if (type === 'antimincho') {
+        document.getElementById('minchoWarResult').textContent = "«반민초단: 치약을 돈 주고 사 먹는 격이야!» (¡Es como pagar por comer pasta de dientes!)";
+        speakKorean('치약 맛 나잖아!');
+      }
+    }
+  </script>
+</body>
+</html>
