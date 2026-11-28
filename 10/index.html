@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>홍대 쇼핑 가자! 🛍️✨ - Compras, Tallas & Moda en Seúl</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            fashion: {
+              bg: '#f8fafc',
+              card: '#ffffff',
+              border: '#e2e8f0',
+              cobalt: '#2563eb',
+              coral: '#f43f5e',
+              lime: '#84cc16',
+              dark: '#0f172a'
+            }
+          },
+          boxShadow: {
+            'editorial': '0 14px 34px -6px rgba(37, 99, 235, 0.10)',
+            'tag': '0 8px 20px -4px rgba(15, 23, 42, 0.06)'
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Pretendard Korean Font -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    body {
+      font-family: "Pretendard", system-ui, sans-serif;
+      background-color: #f8fafc;
+      background-image: radial-gradient(#cbd5e1 0.8px, transparent 0.8px);
+      background-size: 18px 18px;
+    }
+    .slide { display: none; opacity: 0; transition: opacity 0.22s ease-in-out; }
+    .slide.active { display: flex; opacity: 1; }
+    .custom-scrollbar::-webkit-scrollbar { width: 5px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 8px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 8px; }
+  </style>
+</head>
+<body class="text-slate-900 min-h-screen flex flex-col justify-between selection:bg-blue-600 selection:text-white">
+
+  <!-- ================= TOP BAR ================= -->
+  <header class="w-full px-4 sm:px-8 py-3.5 border-b border-slate-200 bg-white/90 backdrop-blur-md sticky top-0 z-40 flex items-center justify-between shadow-sm">
+    <div class="flex items-center gap-3">
+      <a href="/kkirikkiri/" class="p-2 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition flex items-center gap-1.5 text-xs font-bold" title="Volver al Hub">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        <span class="hidden sm:inline">Hub 끼리끼리</span>
+      </a>
+      <div>
+        <h1 class="text-base font-black text-slate-900 flex items-center gap-2">
+          홍대 쇼핑 가자! 
+          <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 border border-blue-200">
+            🛍️ Seoul Streetwear
+          </span>
+        </h1>
+        <p class="text-xs text-slate-400 font-medium">Prendas, Tallas, Precios & Chisme en el Probador</p>
+      </div>
+    </div>
+
+    <!-- Píldoras de Navegación -->
+    <div class="hidden lg:flex items-center gap-1.5 bg-slate-100 p-1 rounded-2xl border border-slate-200 text-xs font-bold">
+      <button onclick="goToSlide(0)" class="shop-nav-pill px-3 py-1.5 rounded-xl transition bg-blue-600 text-white font-black shadow-sm">1. Prendas & Tallas</button>
+      <button onclick="goToSlide(1)" class="shop-nav-pill px-3 py-1.5 rounded-xl transition text-slate-500 hover:text-slate-900">2. Ruta con el Vendedor</button>
+      <button onclick="goToSlide(2)" class="shop-nav-pill px-3 py-1.5 rounded-xl transition text-slate-500 hover:text-slate-900">3. Opinar con Amigos</button>
+      <button onclick="goToSlide(3)" class="shop-nav-pill px-3 py-1.5 rounded-xl transition text-slate-500 hover:text-slate-900">4. Arma tu Outfit</button>
+      <button onclick="goToSlide(4)" class="shop-nav-pill px-3 py-1.5 rounded-xl transition text-slate-500 hover:text-slate-900">5. 4 Roleplays</button>
+    </div>
+
+    <span id="slideIndicator" class="text-xs font-mono font-black bg-blue-50 text-blue-700 px-3.5 py-1.5 rounded-xl border border-blue-200">
+      1 / 5
+    </span>
+  </header>
+
+  <!-- ================= CONTENEDOR PRINCIPAL ================= -->
+  <main class="flex-1 max-w-6xl w-full mx-auto p-3.5 sm:p-6 flex items-center justify-center relative">
+
+    <!-- ================= SLIDE 1: PRENDAS, VERBOS Y TALLAS A PROFUNDIDAD ================= -->
+    <section class="slide active flex-col items-center space-y-3.5 w-full py-1">
+      <div class="text-center space-y-1">
+        <span class="text-xs font-black text-blue-700 bg-blue-100 px-3.5 py-1 rounded-full uppercase border border-blue-200">
+          🏷️ 옷 종류, 동사 & 사이즈 완벽 정복
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900">
+          Prendas, Verbos de Uso y Cómo Hablar de Tallas
+        </h2>
+      </div>
+
+      <div class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+        
+        <!-- Izquierda (6 cols): Catálogo por Categorías + Verbos -->
+        <div class="lg:col-span-6 bg-white border border-slate-200 rounded-3xl p-4 sm:p-5 shadow-editorial flex flex-col justify-between space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-black text-slate-800 uppercase flex items-center gap-1.5">
+              <span>👕</span> Prendas por Categoría
+            </span>
+            <div class="flex gap-1 text-[10px] font-bold">
+              <button onclick="filterClothes('all')" class="cloth-cat-btn px-2 py-0.5 rounded-lg bg-blue-600 text-white">Todo</button>
+              <button onclick="filterClothes('top')" class="cloth-cat-btn px-2 py-0.5 rounded-lg bg-slate-100 text-slate-600">상의</button>
+              <button onclick="filterClothes('bottom')" class="cloth-cat-btn px-2 py-0.5 rounded-lg bg-slate-100 text-slate-600">하의</button>
+              <button onclick="filterClothes('outer')" class="cloth-cat-btn px-2 py-0.5 rounded-lg bg-slate-100 text-slate-600">아우터</button>
+              <button onclick="filterClothes('acc')" class="cloth-cat-btn px-2 py-0.5 rounded-lg bg-slate-100 text-slate-600">신발/잡화</button>
+            </div>
+          </div>
+
+          <!-- Grid Dinámico de Prendas -->
+          <div id="clothesGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-[250px] overflow-y-auto custom-scrollbar pr-1 text-xs">
+          </div>
+
+          <!-- Regla de Verbos según la prenda -->
+          <div class="bg-blue-50/80 p-3 rounded-2xl border border-blue-200 space-y-1.5 text-[11px]">
+            <p class="font-black text-blue-900 uppercase text-[10px]">⚠️ ¡Ojo con el verbo! En coreano no todo es "입다":</p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-center font-bold">
+              <button onclick="speakKorean('옷을 입다')" class="bg-white p-1.5 rounded-xl border border-blue-200 hover:bg-blue-600 hover:text-white transition">
+                👕 <strong>입다</strong><br><span class="text-[9px] font-normal">Ropa / Pantalón</span>
+              </button>
+              <button onclick="speakKorean('신발을 신다')" class="bg-white p-1.5 rounded-xl border border-blue-200 hover:bg-blue-600 hover:text-white transition">
+                👟 <strong>신다</strong><br><span class="text-[9px] font-normal">Calzado / Calcetines</span>
+              </button>
+              <button onclick="speakKorean('모자를 쓰다')" class="bg-white p-1.5 rounded-xl border border-blue-200 hover:bg-blue-600 hover:text-white transition">
+                🧢 <strong>쓰다</strong><br><span class="text-[9px] font-normal">Gorras / Lentes</span>
+              </button>
+              <button onclick="speakKorean('가방을 메다')" class="bg-white p-1.5 rounded-xl border border-blue-200 hover:bg-blue-600 hover:text-white transition">
+                🎒 <strong>메다 / 들다</strong><br><span class="text-[9px] font-normal">Bolsas / Mochilas</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Derecha (6 cols): Todo sobre Tallas + Cómo hablar de ajuste -->
+        <div class="lg:col-span-6 bg-slate-900 text-white rounded-3xl p-4 sm:p-5 shadow-editorial space-y-3 flex flex-col justify-between">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+            <span class="text-xs font-black text-lime-400 uppercase flex items-center gap-1.5">
+              <i data-lucide="ruler" class="w-4 h-4"></i> Cómo Hablar de Tallas y Ajuste (사이즈 & 핏)
+            </span>
+            <span class="text-[10px] font-mono text-slate-400">Guía Completa</span>
+          </div>
+
+          <!-- Sistemas de Talla -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+            <div class="bg-slate-800 p-2.5 rounded-2xl border border-slate-700 space-y-1">
+              <span class="font-black text-lime-400 text-[11px] block">1. Letras (S / M / L)</span>
+              <p class="text-[11px] text-slate-300 leading-tight">
+                <strong>스몰</strong> (S), <strong>미디움</strong> (M), <strong>라지</strong> (L), <strong>엑스라지</strong> (XL), <strong>프리사이즈</strong> (Unitalla).
+              </p>
+            </div>
+            <div class="bg-slate-800 p-2.5 rounded-2xl border border-slate-700 space-y-1">
+              <span class="font-black text-sky-400 text-[11px] block">2. Mujer (44~77)</span>
+              <p class="text-[11px] text-slate-300 leading-tight">
+                <strong>44</strong> (XS), <strong>55</strong> (S), <strong>66</strong> (M), <strong>77</strong> (L), <strong>88</strong> (XL).
+              </p>
+            </div>
+            <div class="bg-slate-800 p-2.5 rounded-2xl border border-slate-700 space-y-1">
+              <span class="font-black text-rose-400 text-[11px] block">3. Tenis (mm)</span>
+              <p class="text-[11px] text-slate-300 leading-tight">
+                En milímetros: <strong>230</strong>, <strong>240</strong>, <strong>250</strong>, <strong>260</strong>, <strong>270</strong>.
+              </p>
+            </div>
+          </div>
+
+          <!-- Frases Clave para Hablar de Tallas y Cómo te queda -->
+          <div class="space-y-1.5 text-xs">
+            <p class="text-[10px] font-bold text-slate-400 uppercase">Frases reales para pedir tallas y explicar cómo te queda:</p>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button onclick="speakKorean('이거 미디움 사이즈 있어요?')" class="p-2.5 bg-slate-800/90 hover:bg-slate-700 border border-slate-700 rounded-xl text-left transition">
+                <p class="font-black text-lime-300">«미디움 사이즈 있어요?»</p>
+                <p class="text-[10px] text-slate-400">"¿Tiene talla mediana (M)?"</p>
+              </button>
+
+              <button onclick="speakKorean('한 치수 큰 거 / 작은 거 있어요?')" class="p-2.5 bg-slate-800/90 hover:bg-slate-700 border border-slate-700 rounded-xl text-left transition">
+                <p class="font-black text-sky-300">«한 치수 큰 거 / 작은 거 있어요?»</p>
+                <p class="text-[10px] text-slate-400">"¿Tiene una talla más grande / chica?"</p>
+              </button>
+
+              <button onclick="speakKorean('사이즈가 딱 맞아요!')" class="p-2.5 bg-slate-800/90 hover:bg-slate-700 border border-slate-700 rounded-xl text-left transition">
+                <p class="font-black text-emerald-300">«사이즈가 딱 맞아요!»</p>
+                <p class="text-[10px] text-slate-400">"¡La talla me queda exacta / perfecta!"</p>
+              </button>
+
+              <button onclick="speakKorean('허리가 좀 커요 / 길이가 너무 길어요')" class="p-2.5 bg-slate-800/90 hover:bg-slate-700 border border-slate-700 rounded-xl text-left transition">
+                <p class="font-black text-rose-300">«허리가 좀 커요 / 길이가 길어요»</p>
+                <p class="text-[10px] text-slate-400">"Me queda grande de cintura / largo"</p>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 2: RUTA COMPLETA CON EL VENDEDOR + LECTOR DE PRECIOS ================= -->
+    <section class="slide flex-col items-center space-y-3.5 w-full py-1">
+      <div class="text-center space-y-1">
+        <span class="text-xs font-black text-rose-700 bg-rose-100 px-3.5 py-1 rounded-full uppercase border border-rose-200">
+          🧭 매장 입장부터 계산까지 (De la Entrada a la Caja)
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900">
+          Cómo Hablar con el Vendedor Paso a Paso
+        </h2>
+      </div>
+
+      <div class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        
+        <!-- Izquierda (7 cols): Línea de tiempo interactiva de 4 etapas -->
+        <div class="lg:col-span-7 bg-white border border-slate-200 rounded-3xl p-4 sm:p-5 shadow-editorial space-y-3">
+          
+          <!-- Pestañas de Etapa -->
+          <div class="grid grid-cols-4 gap-1.5 bg-slate-100 p-1 rounded-2xl border border-slate-200 text-[11px] font-bold">
+            <button onclick="selectVendorStep(0)" class="vstep-btn py-2 px-2 rounded-xl bg-blue-600 text-white shadow-sm transition">1. Entrar</button>
+            <button onclick="selectVendorStep(1)" class="vstep-btn py-2 px-2 rounded-xl text-slate-600 hover:text-slate-900 transition">2. Buscar</button>
+            <button onclick="selectVendorStep(2)" class="vstep-btn py-2 px-2 rounded-xl text-slate-600 hover:text-slate-900 transition">3. Probarse</button>
+            <button onclick="selectVendorStep(3)" class="vstep-btn py-2 px-2 rounded-xl text-slate-600 hover:text-slate-900 transition">4. Pagar/Salir</button>
+          </div>
+
+          <!-- Contenido Dinámico de la Etapa -->
+          <div id="vendorStepContent" class="space-y-2.5 max-h-[320px] overflow-y-auto custom-scrollbar pr-1">
+          </div>
+        </div>
+
+        <!-- Derecha (5 cols): Lector Interactivo de Precios -->
+        <div class="lg:col-span-5 bg-white border-2 border-blue-200 rounded-3xl p-5 shadow-editorial space-y-3.5">
+          <div class="border-b border-slate-100 pb-2">
+            <span class="text-[10px] font-mono font-bold text-blue-600 uppercase">🏷️ 가격표 읽기 (Precios en Wones)</span>
+            <h3 class="text-base font-black text-slate-900">¿Cuánto cuesta? «이거 얼마예요?»</h3>
+          </div>
+
+          <p class="text-[11px] text-slate-500">En Corea los precios se agrupan de <strong>10,000 en 10,000 (만 원)</strong>. Toca una etiqueta:</p>
+
+          <div class="grid grid-cols-2 gap-2 text-xs font-bold">
+            <button onclick="selectPriceTag('10,000원', '만 원', '~$7 USD / $140 MXN')" class="p-2.5 bg-slate-50 hover:bg-blue-600 hover:text-white border border-slate-200 rounded-2xl text-center transition">
+              10,000원
+            </button>
+            <button onclick="selectPriceTag('19,000원', '만 구천 원', '~$14 USD / $270 MXN')" class="p-2.5 bg-slate-50 hover:bg-blue-600 hover:text-white border border-slate-200 rounded-2xl text-center transition">
+              19,000원
+            </button>
+            <button onclick="selectPriceTag('35,000원', '삼만 오천 원', '~$25 USD / $500 MXN')" class="p-2.5 bg-slate-50 hover:bg-blue-600 hover:text-white border border-slate-200 rounded-2xl text-center transition">
+              35,000원
+            </button>
+            <button onclick="selectPriceTag('59,000원', '오만 구천 원', '~$42 USD / $840 MXN')" class="p-2.5 bg-slate-50 hover:bg-blue-600 hover:text-white border border-slate-200 rounded-2xl text-center transition">
+              59,000원
+            </button>
+          </div>
+
+          <div class="bg-blue-50 p-3.5 rounded-2xl border border-blue-200 text-center space-y-1">
+            <span id="priceNumberDisplay" class="text-xs font-mono font-bold text-blue-600">19,000원</span>
+            <h4 id="priceKoreanDisplay" class="text-2xl font-black text-slate-900">«만 구천 원이에요!»</h4>
+            <p id="priceApproxDisplay" class="text-[11px] text-slate-500">Aprox. ~$14 USD / $270 MXN</p>
+          </div>
+
+          <button onclick="speakCurrentPrice()" class="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl transition flex items-center justify-center gap-1.5">
+            <i data-lucide="volume-2" class="w-4 h-4"></i> Escuchar Precio
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 3: OPINANDO CON AMIGOS (BANMAL) ================= -->
+    <section class="slide flex-col items-center space-y-4 w-full py-1">
+      <div class="text-center space-y-1">
+        <span class="text-xs font-black text-lime-800 bg-lime-100 px-3.5 py-1 rounded-full uppercase border border-lime-300">
+          🪞 피팅룸 앞에서 (Frente al Espejo con Amigos)
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900">
+          "¿Cómo se me ve?" — Elogios Reales vs. Sinceridad Brutal
+        </h2>
+      </div>
+
+      <div class="w-full max-w-5xl grid grid-cols-1 md:grid-cols-2 gap-4">
+        
+        <!-- Columna Izquierda: ¡Cómpralo ya! -->
+        <div class="bg-white border-2 border-blue-200 rounded-3xl p-5 shadow-editorial space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-black text-blue-700 uppercase flex items-center gap-1.5">
+              <span>🔥</span> Te queda increíble (¡Llévalo!)
+            </span>
+            <span class="text-[10px] text-slate-400">Banmal Hype</span>
+          </div>
+
+          <div class="space-y-2.5 text-xs">
+            <button onclick="speakKorean('우와, 이거 너한테 완전 찰떡이다!')" class="w-full p-3 bg-blue-50/60 hover:bg-blue-100/70 border border-blue-200 rounded-2xl text-left transition flex items-center justify-between">
+              <div>
+                <p class="font-black text-blue-900 text-sm">«완전 찰떡이다!»</p>
+                <p class="text-[11px] text-slate-600">"¡Te queda hecho a la medida / perfecto!" (Como pastelito de arroz pegajoso)</p>
+              </div>
+              <i data-lucide="volume-2" class="w-4 h-4 text-blue-600"></i>
+            </button>
+
+            <button onclick="speakKorean('야, 너 오늘 완전 힙해! 모델 같아!')" class="w-full p-3 bg-blue-50/60 hover:bg-blue-100/70 border border-blue-200 rounded-2xl text-left transition flex items-center justify-between">
+              <div>
+                <p class="font-black text-blue-900 text-sm">«완전 힙해! 모델 같아!»</p>
+                <p class="text-[11px] text-slate-600">"¡Te ves súper cool / trendy! ¡Pareces modelo!"</p>
+              </div>
+              <i data-lucide="volume-2" class="w-4 h-4 text-blue-600"></i>
+            </button>
+
+            <button onclick="speakKorean('이건 무조건 사야 돼! 인생샷 각이야!')" class="w-full p-3 bg-blue-50/60 hover:bg-blue-100/70 border border-blue-200 rounded-2xl text-left transition flex items-center justify-between">
+              <div>
+                <p class="font-black text-blue-900 text-sm">«이건 무조건 사야 돼!»</p>
+                <p class="text-[11px] text-slate-600">"¡Esto te lo tienes que comprar sí o sí!"</p>
+              </div>
+              <i data-lucide="volume-2" class="w-4 h-4 text-blue-600"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Mejor déjalo... -->
+        <div class="bg-white border-2 border-rose-200 rounded-3xl p-5 shadow-editorial space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-black text-rose-600 uppercase flex items-center gap-1.5">
+              <span>🙅‍♀️</span> Sinceridad de Mejor Amigo (Déjalo)
+            </span>
+            <span class="text-[10px] text-slate-400">Banmal Honesto</span>
+          </div>
+
+          <div class="space-y-2.5 text-xs">
+            <button onclick="speakKorean('음... 솔직히 약간 투머치야. 다른 거 보자!')" class="w-full p-3 bg-rose-50/60 hover:bg-rose-100/70 border border-rose-200 rounded-2xl text-left transition flex items-center justify-between">
+              <div>
+                <p class="font-black text-rose-900 text-sm">«약간 투머치야...»</p>
+                <p class="text-[11px] text-slate-600">"Está medio exagerado / demasiado cargado..." (Too much)</p>
+              </div>
+              <i data-lucide="volume-2" class="w-4 h-4 text-rose-600"></i>
+            </button>
+
+            <button onclick="speakKorean('조금 끼는 것 같아. 한 치수 큰 거 입어봐!')" class="w-full p-3 bg-rose-50/60 hover:bg-rose-100/70 border border-rose-200 rounded-2xl text-left transition flex items-center justify-between">
+              <div>
+                <p class="font-black text-rose-900 text-sm">«조금 끼는 것 같아 / 너무 커!»</p>
+                <p class="text-[11px] text-slate-600">"Como que te aprieta un poco / ¡Te queda enorme!"</p>
+              </div>
+              <i data-lucide="volume-2" class="w-4 h-4 text-rose-600"></i>
+            </button>
+
+            <button onclick="speakKorean('예쁘긴 한데... 가격이 좀 사악해!')" class="w-full p-3 bg-rose-50/60 hover:bg-rose-100/70 border border-rose-200 rounded-2xl text-left transition flex items-center justify-between">
+              <div>
+                <p class="font-black text-rose-900 text-sm">«가격이 좀 사악해!»</p>
+                <p class="text-[11px] text-slate-600">"¡El precio está diabólico (carísimo)!"</p>
+              </div>
+              <i data-lucide="volume-2" class="w-4 h-4 text-rose-600"></i>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 4: ARMADOR DE OUTFIT (오늘의 코디) ================= -->
+    <section class="slide flex-col items-center space-y-4 w-full py-1">
+      <div class="text-center space-y-1">
+        <span class="text-xs font-black text-blue-700 bg-blue-100 px-3.5 py-1 rounded-full uppercase border border-blue-200">
+          ✨ 오늘의 코디 (Creador de Lookbook)
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900">
+          Arma tu Outfit de Seúl y Descríbelo en Banmal
+        </h2>
+      </div>
+
+      <div class="w-full max-w-3xl bg-white border border-slate-200 rounded-3xl p-6 shadow-editorial space-y-5">
+        
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <!-- Parte de Arriba -->
+          <div class="space-y-1.5">
+            <label class="font-black text-slate-700 uppercase text-[11px]">1. Arriba (상의):</label>
+            <select id="outfitTop" onchange="updateOutfit()" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800 focus:outline-none focus:border-blue-500">
+              <option value="오버핏 후드티">오버핏 후드티 (Hoodie oversize)</option>
+              <option value="크롭 가디건">크롭 가디건 (Cárdigan crop)</option>
+              <option value="가죽 자켓">가죽 자켓 (Chamarra de piel)</option>
+              <option value="흰색 셔츠">흰색 셔츠 (Camisa blanca)</option>
+            </select>
+          </div>
+
+          <!-- Parte de Abajo -->
+          <div class="space-y-1.5">
+            <label class="font-black text-slate-700 uppercase text-[11px]">2. Abajo (하의):</label>
+            <select id="outfitBottom" onchange="updateOutfit()" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800 focus:outline-none focus:border-blue-500">
+              <option value="와이드 청바지">와이드 청바지 (Jeans anchos)</option>
+              <option value="테니스 치마">테니스 치마 (Falda tableada)</option>
+              <option value="카고 바지">카고 바지 (Pantalón cargo)</option>
+              <option value="블랙 슬랙스">블랙 슬랙스 (Pantalón sastre)</option>
+            </select>
+          </div>
+
+          <!-- Vibra -->
+          <div class="space-y-1.5">
+            <label class="font-black text-slate-700 uppercase text-[11px]">3. Vibra (스타일):</label>
+            <select id="outfitVibe" onchange="updateOutfit()" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800 focus:outline-none focus:border-blue-500">
+              <option value="홍대 스트릿 느낌">홍대 스트릿 느낌 (Streetwear)</option>
+              <option value="꾸안꾸 스타일">꾸안꾸 스타일 (Arreglado sin esfuerzo)</option>
+              <option value="완전 러블리한 느낌">완전 러블리한 느낌 (Tierno / Chic)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="bg-slate-900 text-white p-5 rounded-2xl text-center space-y-2">
+          <span class="text-[10px] font-mono font-bold text-lime-400 uppercase">Tu descripción de moda en Banmal:</span>
+          <h3 id="outfitSentenceKr" class="text-lg sm:text-xl font-black text-white leading-snug">
+            "나는 <span class="text-blue-400">오버핏 후드티</span>에 <span class="text-rose-400">와이드 청바지</span> 입는 거 좋아해! 완전 <span class="text-lime-400">홍대 스트릿 느낌</span>이잖아!"
+          </h3>
+          <p class="text-xs text-slate-400 italic">"¡Me encanta usar hoodie oversize con jeans anchos! ¡Da toda la vibra streetwear de Hongdae!"</p>
+        </div>
+
+        <button onclick="speakOutfit()" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-black text-xs rounded-2xl shadow-sm transition flex items-center justify-center gap-2">
+          <i data-lucide="volume-2" class="w-4 h-4"></i> Escuchar mi Outfit en voz alta
+        </button>
+
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 5: CARRUSEL DE 4 ROLEPLAYS DE COMPRAS ================= -->
+    <section class="slide flex-col items-center space-y-3.5 w-full py-1">
+      <div class="text-center space-y-1">
+        <span class="text-xs font-black text-rose-700 bg-rose-100 px-3.5 py-1 rounded-full uppercase border border-rose-200">
+          🎭 쇼핑 롤플레잉 (Práctica en Parejas)
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900">
+          4 Diálogos de Compras en Seúl
+        </h2>
+      </div>
+
+      <!-- Píldoras del Carrusel -->
+      <div class="w-full max-w-4xl flex items-center justify-between gap-1.5 overflow-x-auto custom-scrollbar pb-1">
+        <button onclick="selectShopRoleplay(0)" id="shopTab0" class="shop-pill flex-1 py-2 px-3 rounded-xl text-xs font-bold transition whitespace-nowrap bg-blue-600 text-white shadow-sm">
+          1. Viendo ropa juntos
+        </button>
+        <button onclick="selectShopRoleplay(1)" id="shopTab1" class="shop-pill flex-1 py-2 px-3 rounded-xl text-xs font-bold transition whitespace-nowrap bg-white text-slate-600 hover:text-slate-900 border border-slate-200">
+          2. Pedir probador & talla
+        </button>
+        <button onclick="selectShopRoleplay(2)" id="shopTab2" class="shop-pill flex-1 py-2 px-3 rounded-xl text-xs font-bold transition whitespace-nowrap bg-white text-slate-600 hover:text-slate-900 border border-slate-200">
+          3. Frente al espejo
+        </button>
+        <button onclick="selectShopRoleplay(3)" id="shopTab3" class="shop-pill flex-1 py-2 px-3 rounded-xl text-xs font-bold transition whitespace-nowrap bg-white text-slate-600 hover:text-slate-900 border border-slate-200">
+          4. Regatear en efectivo
+        </button>
+      </div>
+
+      <!-- Tarjeta Central de Diálogo -->
+      <div class="w-full max-w-4xl bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-editorial space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+          <div class="flex items-center gap-2">
+            <span id="shopIcon" class="text-2xl">🛍️</span>
+            <div>
+              <h3 id="shopTitle" class="text-sm sm:text-base font-black text-slate-900">
+                Escenario 1: Entrando a la tienda con tu amigo/a
+              </h3>
+              <p id="shopSub" class="text-[11px] text-slate-400">Banmal relajado viendo aparadores</p>
+            </div>
+          </div>
+          <span id="shopCounter" class="text-xs font-mono font-black text-blue-700 bg-blue-50 px-2.5 py-1 rounded-xl border border-blue-200">
+            1 / 4
+          </span>
+        </div>
+
+        <div class="space-y-3">
+          <!-- Persona A -->
+          <div class="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 flex items-start justify-between gap-3">
+            <div class="space-y-1">
+              <span id="shopSpeakerA" class="text-[10px] font-black text-blue-600 uppercase">👤 Amigo A:</span>
+              <p id="shopLineAKr" class="font-black text-slate-900 text-sm sm:text-base">«야, 이 자켓 진짜 예쁘지 않아? 완전 네 스타일인데!»</p>
+              <p id="shopLineAEs" class="text-xs text-slate-500 italic">"¡Oye! ¿A poco esta chamarra no está súper bonita? ¡Es 100% tu estilo!"</p>
+            </div>
+            <button onclick="playShopLine('A')" class="p-2 text-slate-500 hover:text-blue-600 bg-white rounded-xl border border-slate-200 shadow-sm transition flex-shrink-0">
+              <i data-lucide="volume-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Persona B -->
+          <div class="p-3.5 bg-blue-50/50 rounded-2xl border border-blue-200 flex items-start justify-between gap-3">
+            <div class="space-y-1">
+              <span id="shopSpeakerB" class="text-[10px] font-black text-rose-600 uppercase">👤 Amigo B:</span>
+              <p id="shopLineBKr" class="font-black text-slate-900 text-sm sm:text-base">«헐, 대박! 색깔 완전 힙하다. 한번 입어볼까?»</p>
+              <p id="shopLineBEs" class="text-xs text-slate-600 italic">"¡Uff, qué locura! El color está súper cool. ¿Me la pruebo?"</p>
+            </div>
+            <button onclick="playShopLine('B')" class="p-2 text-blue-600 hover:text-blue-800 bg-white rounded-xl border border-blue-200 shadow-sm transition flex-shrink-0">
+              <i data-lucide="volume-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-slate-100 p-3 rounded-2xl flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="font-bold text-slate-600 flex items-center gap-1">
+            <i data-lucide="key" class="w-3.5 h-3.5 text-blue-600"></i> Vocabulario clave:
+          </span>
+          <span id="shopTip" class="font-black text-slate-900">
+            입어보다 = Probarse ropa (de 아/어 보다 = intentar hacer algo).
+          </span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="w-full px-4 sm:px-8 py-3.5 border-t border-slate-200 bg-white/90 backdrop-blur-md flex items-center justify-between sticky bottom-0 z-40">
+    <button onclick="prevSlide()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold border border-slate-200 transition flex items-center gap-1.5">
+      <i data-lucide="arrow-left" class="w-4 h-4"></i> Anterior
+    </button>
+    <span class="text-xs text-slate-400 hidden sm:inline">Navega con flechas ← →</span>
+    <button onclick="nextSlide()" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-black shadow-sm transition flex items-center gap-1.5">
+      Siguiente <i data-lucide="arrow-right" class="w-4 h-4"></i>
+    </button>
+  </footer>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    lucide.createIcons();
+
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const indicator = document.getElementById('slideIndicator');
+    const navPills = document.querySelectorAll('.shop-nav-pill');
+
+    function updateSlide() {
+      slides.forEach((s, idx) => s.classList.toggle('active', idx === currentSlide));
+      indicator.textContent = `${currentSlide + 1} / ${slides.length}`;
+      navPills.forEach((p, idx) => {
+        if (idx === currentSlide) {
+          p.className = "shop-nav-pill px-3 py-1.5 rounded-xl transition bg-blue-600 text-white font-black shadow-sm";
+        } else {
+          p.className = "shop-nav-pill px-3 py-1.5 rounded-xl transition text-slate-500 hover:text-slate-900";
+        }
+      });
+    }
+
+    function nextSlide() {
+      if (currentSlide < slides.length - 1) {
+        currentSlide++;
+        updateSlide();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        currentSlide--;
+        updateSlide();
+      }
+    }
+
+    function goToSlide(idx) {
+      currentSlide = idx;
+      updateSlide();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+    });
+
+    function speakKorean(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const clean = text.replace(/[«»!?,~]/g, '');
+        const u = new SpeechSynthesisUtterance(clean);
+        u.lang = 'ko-KR';
+        u.rate = 0.94;
+        window.speechSynthesis.speak(u);
+      }
+    }
+
+    // Slide 1: Catálogo de Prendas por Categoría
+    const clothesCatalog = [
+      { cat: 'top', kr: '반팔 티셔츠', es: 'Playera manga corta', icon: '👕' },
+      { cat: 'top', kr: '후드티', es: 'Sudadera con capucha', icon: '🧥' },
+      { cat: 'top', kr: '맨투맨', es: 'Sudadera sin capucha', icon: '👚' },
+      { cat: 'top', kr: '니트 / 스웨터', es: 'Suéter tejido', icon: '🧶' },
+      { cat: 'top', kr: '셔츠 / 블라우스', es: 'Camisa / Blusa', icon: '👔' },
+      { cat: 'bottom', kr: '청바지', es: 'Jeans / Mezclilla', icon: '👖' },
+      { cat: 'bottom', kr: '슬랙스', es: 'Pantalón de vestir', icon: '🩳' },
+      { cat: 'bottom', kr: '반바지', es: 'Shorts / Pantalón corto', icon: '🩳' },
+      { cat: 'bottom', kr: '치마 / 스커트', es: 'Falda', icon: '👗' },
+      { cat: 'outer', kr: '자켓', es: 'Chamarra / Saco', icon: '🧥' },
+      { cat: 'outer', kr: '코트', es: 'Abrigo largo', icon: '🧥' },
+      { cat: 'outer', kr: '패딩', es: 'Chamarra acolchada', icon: '❄️' },
+      { cat: 'outer', kr: '가디건', es: 'Cárdigan', icon: '🧶' },
+      { cat: 'acc', kr: '운동화', es: 'Tenis / Sneakers', icon: '👟' },
+      { cat: 'acc', kr: '구두 / 부츠', es: 'Zapatos / Botas', icon: '👢' },
+      { cat: 'acc', kr: '모자 / 볼캡', es: 'Gorra / Sombrero', icon: '🧢' },
+      { cat: 'acc', kr: '에코백 / 가방', es: 'Tote bag / Bolsa', icon: '👜' },
+      { cat: 'acc', kr: '안경 / 선글라스', es: 'Lentes / Gafas de sol', icon: '🕶️' }
+    ];
+
+    function filterClothes(cat) {
+      document.querySelectorAll('.cloth-cat-btn').forEach(b => {
+        b.className = "cloth-cat-btn px-2 py-0.5 rounded-lg bg-slate-100 text-slate-600";
+      });
+      if (event && event.target) {
+        event.target.className = "cloth-cat-btn px-2 py-0.5 rounded-lg bg-blue-600 text-white";
+      }
+
+      const grid = document.getElementById('clothesGrid');
+      grid.innerHTML = '';
+      const list = cat === 'all' ? clothesCatalog : clothesCatalog.filter(c => c.cat === cat);
+
+      list.forEach(item => {
+        const btn = document.createElement('button');
+        btn.className = "p-2.5 bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-xl text-left transition flex items-center justify-between";
+        btn.innerHTML = `
+          <div>
+            <p class="font-black text-slate-900 text-xs">${item.kr}</p>
+            <p class="text-[9px] text-slate-500 leading-tight">${item.es}</p>
+          </div>
+          <span class="text-base">${item.icon}</span>
+        `;
+        btn.onclick = () => speakKorean(item.kr);
+        grid.appendChild(btn);
+      });
+    }
+    filterClothes('all');
+
+    // Slide 2: Ruta Paso a Paso con el Vendedor
+    const vendorSteps = [
+      // Etapa 0: Entrar
+      [
+        { role: "🧑‍💼 Vendedor al entrar", kr: "«어서 오세요! 찾으시는 거 있으시면 말씀하세요~»", es: "\"¡Bienvenidos! Si buscan algo en especial me avisan~\"" },
+        { role: "🙋 Tú (Solo mirando)", kr: "«네, 감사합니다! 그냥 편하게 구경할게요.»", es: "\"¡Sí, gracias! Solo voy a echar un vistazo tranquilo.\"" },
+        { role: "🙋 Tú (Si buscas algo)", kr: "«안녕하세요! 혹시 검은색 후드티 찾고 있는데요.»", es: "\"¡Hola! Por casualidad estoy buscando una sudadera negra.\"" }
+      ],
+      // Etapa 1: Explicar lo que buscas
+      [
+        { role: "🙋 Pedir otro color", kr: "«이 디자인으로 다른 색깔도 있어요? 베이지색 있어요?»", es: "\"¿Tiene este mismo diseño en otro color? ¿Hay en beige?\"" },
+        { role: "🙋 Pedir estilo/corte", kr: "«조금 더 오버핏으로 된 거 찾고 있어요.»", es: "\"Estoy buscando algo que sea un poco más oversize / holgado.\"" },
+        { role: "🙋 Pedir ver de cerca", kr: "«저기 위에 걸려 있는 자켓 좀 보여주세요!»", es: "\"¡Muéstreme por favor esa chamarra que está colgada allá arriba!\"" }
+      ],
+      // Etapa 2: Probarse & Tallas
+      [
+        { role: "🙋 Pedir probador", kr: "«이거 입어봐도 돼요? 피팅룸 어디에 있어요?»", es: "\"¿Me puedo probar esto? ¿Dónde está el probador?\"" },
+        { role: "🧑‍💼 Vendedor (Advertencia)", kr: "«흰색 옷이라서 화장품 안 묻게 조심해 주세요~»", es: "\"Como es ropa blanca, tenga cuidado de no mancharla con maquillaje~\"" },
+        { role: "🙋 Cambiar talla adentro", kr: "«저기요, 이거 좀 껴서 그런데 라지 사이즈로 바꿔주실 수 있어요?»", es: "\"Disculpe, me aprieta un poco, ¿me lo puede cambiar por talla L?\"" }
+      ],
+      // Etapa 3: Pagar, Descuento y Salir
+      [
+        { role: "🙋 Decidir comprar", kr: "«이걸로 할게요! 새 상품으로 주세요.»", es: "\"¡Me llevo este! Deme uno nuevo (empaquetado), por favor.\"" },
+        { role: "🙋 Pedir descuento", kr: "«사장님, 현금으로 하면 좀 깎아주세요~»", es: "\"Jefe, si pago en efectivo hágame un descuentito~\"" },
+        { role: "🧑‍💼 Bolsa y Recibo", kr: "«봉투 필요하세요? 영수증 드릴까요?»", es: "\"¿Necesita bolsa? ¿Le doy su ticket/recibo?\"" },
+        { role: "🙋 Responder y salir", kr: "«네, 봉투 주세요! 영수증은 버려주세요. 감사합니다!»", es: "\"¡Sí, deme bolsa! El recibo tírelo porfa. ¡Muchas gracias!\"" }
+      ]
+    ];
+
+    function selectVendorStep(stepIdx) {
+      document.querySelectorAll('.vstep-btn').forEach((b, i) => {
+        b.className = i === stepIdx
+          ? "vstep-btn py-2 px-2 rounded-xl bg-blue-600 text-white shadow-sm transition"
+          : "vstep-btn py-2 px-2 rounded-xl text-slate-600 hover:text-slate-900 transition";
+      });
+
+      const container = document.getElementById('vendorStepContent');
+      container.innerHTML = '';
+
+      vendorSteps[stepIdx].forEach(line => {
+        const card = document.createElement('button');
+        card.className = "w-full p-3 bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-2xl text-left transition flex items-center justify-between gap-2";
+        card.innerHTML = `
+          <div class="space-y-0.5">
+            <span class="text-[10px] font-black text-blue-600 uppercase">${line.role}</span>
+            <p class="font-black text-slate-900 text-sm">${line.kr}</p>
+            <p class="text-[11px] text-slate-500 italic">${line.es}</p>
+          </div>
+          <i data-lucide="volume-2" class="w-4 h-4 text-blue-600 flex-shrink-0"></i>
+        `;
+        card.onclick = () => speakKorean(line.kr);
+        container.appendChild(card);
+      });
+      lucide.createIcons();
+    }
+    selectVendorStep(0);
+
+    // Slide 2: Lector de Precios
+    let currentPriceSpeech = "만 구천 원이에요";
+
+    function selectPriceTag(num, kr, approx) {
+      currentPriceSpeech = `${kr}이에요`;
+      document.getElementById('priceNumberDisplay').textContent = num;
+      document.getElementById('priceKoreanDisplay').textContent = `«${kr}이에요!»`;
+      document.getElementById('priceApproxDisplay').textContent = `Aprox. ${approx}`;
+      speakKorean(currentPriceSpeech);
+    }
+
+    function speakCurrentPrice() {
+      speakKorean(currentPriceSpeech);
+    }
+
+    // Slide 4: Armador de Outfit
+    function updateOutfit() {
+      const top = document.getElementById('outfitTop').value;
+      const bottom = document.getElementById('outfitBottom').value;
+      const vibe = document.getElementById('outfitVibe').value;
+
+      document.getElementById('outfitSentenceKr').innerHTML = 
+        `"나는 <span class="text-blue-400">${top}</span>에 <span class="text-rose-400">${bottom}</span> 입는 거 좋아해! 완전 <span class="text-lime-400">${vibe}</span>이잖아!"`;
+    }
+
+    function speakOutfit() {
+      const top = document.getElementById('outfitTop').value;
+      const bottom = document.getElementById('outfitBottom').value;
+      const vibe = document.getElementById('outfitVibe').value;
+      speakKorean(`나는 ${top}에 ${bottom} 입는 거 좋아해! 완전 ${vibe}이잖아!`);
+    }
+
+    // Slide 5: Carrusel de Roleplays
+    const shopRoleplays = [
+      {
+        icon: "🛍️",
+        title: "Escenario 1: Entrando a la tienda con tu amigo/a",
+        sub: "Banmal relajado viendo aparadores en Hongdae",
+        spA: "👤 Amigo A:",
+        aKr: "«야, 이 자켓 진짜 예쁘지 않아? 완전 네 스타일인데!»",
+        aEs: "\"¡Oye! ¿A poco esta chamarra no está súper bonita? ¡Es 100% tu estilo!\"",
+        spB: "👤 Amigo B:",
+        bKr: "«헐, 대박! 색깔 완전 힙하다. 한번 입어볼까?»",
+        bEs: "\"¡Uff, qué locura! El color está súper cool. ¿Me la pruebo?\"",
+        tip: "입어보다 = Probarse ropa (de 아/어 보다 = intentar hacer algo)."
+      },
+      {
+        icon: "👔",
+        title: "Escenario 2: Hablando con el vendedor (Jondaemal)",
+        sub: "Pedir probador y preguntar por otra talla",
+        spA: "🙋 Cliente:",
+        aKr: "«저기요, 이거 입어봐도 돼요? 혹시 더 큰 사이즈 있어요?»",
+        aEs: "\"Disculpe, ¿me puedo probar esto? ¿Por casualidad tiene una talla más grande?\"",
+        spB: "🧑‍💼 Vendedor:",
+        bKr: "«네, 피팅룸 저쪽에 있어요! 큰 사이즈 바로 가져다 드릴게요.»",
+        bEs: "\"¡Sí, el probador está por allá! Enseguida le traigo la talla más grande.\"",
+        tip: "큰 사이즈 = talla grande / 작은 사이즈 = talla chica."
+      },
+      {
+        icon: "🪞",
+        title: "Escenario 3: Opinando frente al espejo",
+        sub: "Pedir opinión honesta en Banmal",
+        spA: "👤 Amigo A:",
+        aKr: "«어때? 나한테 잘 어울려? 아니면 좀 너무 커?»",
+        aEs: "\"¿Qué tal? ¿Me queda bien? ¿O me queda demasiado grande?\"",
+        spB: "👤 Amigo B:",
+        bKr: "«아니야, 완전 찰떡이야! 핏이 예술인데? 무조건 사야 돼!»",
+        bEs: "\"¡Para nada, te queda hecho a la medida! ¡El corte está increíble, cómpratelo sí o sí!\"",
+        tip: "잘 어울리다 = Quedar bien / combinar con tu estilo."
+      },
+      {
+        icon: "💵",
+        title: "Escenario 4: Pagando y pidiendo descuento",
+        sub: "El truco clásico de las tiendas subterráneas (지하상가)",
+        spA: "🙋 Cliente:",
+        aKr: "«이거 얼마예요? 사장님, 현금으로 하면 좀 깎아주세요~»",
+        aEs: "\"¿Cuánto cuesta esto? Jefe, si pago en efectivo hágame un descuentito~\"",
+        spB: "🧑‍💼 Vendedor:",
+        bKr: "«원래 삼만 오천 원인데, 현금으로 하시면 삼만 원에 드릴게요!»",
+        bEs: "\"Normalmente son 35,000 wones, ¡pero si paga en efectivo se lo dejo en 30,000!\"",
+        tip: "현금 (hyeon-geum) = efectivo / 카드 (ka-deu) = tarjeta."
+      }
+    ];
+
+    let currentShopIdx = 0;
+
+    function selectShopRoleplay(idx) {
+      currentShopIdx = idx;
+      const r = shopRoleplays[idx];
+      document.querySelectorAll('.shop-pill').forEach((b, i) => {
+        b.className = i === idx
+          ? "shop-pill flex-1 py-2 px-3 rounded-xl text-xs font-bold transition whitespace-nowrap bg-blue-600 text-white shadow-sm"
+          : "shop-pill flex-1 py-2 px-3 rounded-xl text-xs font-bold transition whitespace-nowrap bg-white text-slate-600 hover:text-slate-900 border border-slate-200";
+      });
+      document.getElementById('shopIcon').textContent = r.icon;
+      document.getElementById('shopTitle').textContent = r.title;
+      document.getElementById('shopSub').textContent = r.sub;
+      document.getElementById('shopCounter').textContent = `${idx + 1} / ${shopRoleplays.length}`;
+      document.getElementById('shopSpeakerA').textContent = r.spA;
+      document.getElementById('shopLineAKr').textContent = r.aKr;
+      document.getElementById('shopLineAEs').textContent = r.aEs;
+      document.getElementById('shopSpeakerB').textContent = r.spB;
+      document.getElementById('shopLineBKr').textContent = r.bKr;
+      document.getElementById('shopLineBEs').textContent = r.bEs;
+      document.getElementById('shopTip').textContent = r.tip;
+    }
+
+    function playShopLine(spk) {
+      const r = shopRoleplays[currentShopIdx];
+      speakKorean(spk === 'A' ? r.aKr : r.bKr);
+    }
+  </script>
+</body>
+</html>
