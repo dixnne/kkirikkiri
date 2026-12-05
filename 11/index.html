@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>겨울 & 크리스마스 ❄️🎄 - Invierno, Navidad y Fin de Año</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            winter: {
+              bg: '#09111e',
+              card: '#111d30',
+              cardLight: '#182842',
+              border: '#25395c',
+              ice: '#38bdf8',
+              frost: '#bae6fd',
+              berry: '#f43f5e',
+              gold: '#fbbf24',
+              pine: '#10b981'
+            }
+          },
+          boxShadow: {
+            'frost': '0 0 30px -5px rgba(56, 189, 248, 0.28)',
+            'festive': '0 0 28px -5px rgba(244, 63, 94, 0.30)',
+            'gold': '0 0 25px -5px rgba(251, 191, 36, 0.25)'
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Pretendard Korean Font -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    body {
+      font-family: "Pretendard", system-ui, sans-serif;
+      background-color: #09111e;
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.16) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(244, 63, 94, 0.14) 0px, transparent 50%),
+        radial-gradient(at 50% 100%, rgba(251, 191, 36, 0.10) 0px, transparent 50%);
+      background-attachment: fixed;
+    }
+    .slide { display: none; opacity: 0; transition: opacity 0.22s ease-in-out; }
+    .slide.active { display: flex; opacity: 1; }
+    .custom-scrollbar::-webkit-scrollbar { width: 5px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #111d30; border-radius: 8px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #2b426b; border-radius: 8px; }
+
+    /* Efecto de Nieve */
+    .snowflake {
+      position: fixed;
+      top: -10px;
+      color: #e0f2fe;
+      user-select: none;
+      pointer-events: none;
+      z-index: 50;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 0.9; }
+      100% { transform: translateY(105vh) rotate(360deg); opacity: 0.2; }
+    }
+  </style>
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col justify-between selection:bg-winter-ice selection:text-slate-950">
+
+  <!-- Contenedor de Nieve -->
+  <div id="snowContainer"></div>
+
+  <!-- ================= TOP BAR ================= -->
+  <header class="w-full px-4 sm:px-8 py-3.5 border-b border-winter-border bg-winter-bg/90 backdrop-blur-md sticky top-0 z-40 flex items-center justify-between shadow-sm">
+    <div class="flex items-center gap-3">
+      <a href="/kkirikkiri/" class="p-2 rounded-2xl bg-winter-card hover:bg-winter-cardLight text-slate-300 hover:text-white border border-winter-border transition flex items-center gap-1.5 text-xs font-bold" title="Volver al Hub">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        <span class="hidden sm:inline">Hub 끼리끼리</span>
+      </a>
+      <div>
+        <h1 class="text-base font-black text-white flex items-center gap-2">
+          겨울 & 연말 파티 
+          <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-winter-ice/20 text-winter-ice border border-winter-ice/30">
+            ❄️ Winter & Holiday Special
+          </span>
+        </h1>
+        <p class="text-xs text-slate-400">Frío, Antojos Callejeros, Navidad & Año Nuevo</p>
+      </div>
+    </div>
+
+    <!-- Píldoras de Navegación -->
+    <div class="hidden lg:flex items-center gap-1.5 bg-winter-card p-1 rounded-2xl border border-winter-border text-xs font-bold">
+      <button onclick="goToSlide(0)" class="win-nav-pill px-3 py-1.5 rounded-xl transition bg-winter-ice text-slate-950 font-black shadow-sm">1. Frío & Antojos</button>
+      <button onclick="goToSlide(1)" class="win-nav-pill px-3 py-1.5 rounded-xl transition text-slate-400 hover:text-white">2. Navidad en Corea</button>
+      <button onclick="goToSlide(2)" class="win-nav-pill px-3 py-1.5 rounded-xl transition text-slate-400 hover:text-white">3. Regalos & Cena</button>
+      <button onclick="goToSlide(3)" class="win-nav-pill px-3 py-1.5 rounded-xl transition text-slate-400 hover:text-white">4. Año Nuevo</button>
+      <button onclick="goToSlide(4)" class="win-nav-pill px-3 py-1.5 rounded-xl transition text-slate-400 hover:text-white">5. 4 Roleplays</button>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button onclick="toggleSnow()" id="snowBtn" class="p-2 sm:px-3 sm:py-1.5 rounded-2xl bg-winter-ice text-slate-950 font-black text-xs transition flex items-center gap-1.5 shadow-frost" title="Activar/Desactivar Nieve">
+        ❄️ <span class="hidden sm:inline">Nieve ON</span>
+      </button>
+      <span id="slideIndicator" class="text-xs font-mono font-black bg-winter-card text-winter-gold px-3.5 py-1.5 rounded-xl border border-winter-border">
+        1 / 5
+      </span>
+    </div>
+  </header>
+
+  <!-- ================= CONTENEDOR PRINCIPAL ================= -->
+  <main class="flex-1 max-w-6xl w-full mx-auto p-3.5 sm:p-6 flex items-center justify-center relative z-10">
+
+    <!-- ================= SLIDE 1: FRÍO DE SEÚL & ANTOJOS DE INVIERNO ================= -->
+    <section class="slide active flex-col items-center space-y-4 w-full py-1">
+      <div class="text-center space-y-1">
+        <span class="text-xs font-black text-winter-ice bg-winter-ice/15 px-3.5 py-1 rounded-full uppercase border border-winter-ice/30">
+          🥶 한파 & 겨울 간식 (Ola de Frío & Antojos)
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-black text-white">
+          "얼어 죽겠다! 붕어빵 사 먹자!"
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-400 max-w-xl mx-auto">
+          En invierno Seúl baja a -15°C. Aprende a quejarte del frío y a pedir los 4 antojos callejeros sagrados.
+        </p>
+      </div>
+
+      <div class="w-full max-w-5xl grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
+        
+        <!-- Izquierda (5 cols): Expresiones de Frío Extremo -->
+        <div class="md:col-span-5 bg-winter-card border-2 border-winter-border rounded-3xl p-5 flex flex-col justify-between space-y-3 shadow-frost">
+          <div class="border-b border-winter-border pb-2">
+            <span class="text-[10px] font-mono font-black text-winter-ice uppercase">🌡️ Sobreviviendo al Invierno</span>
+            <h3 class="text-base font-black text-white">Frases de Frío en Banmal</h3>
+          </div>
+
+          <div class="space-y-2.5 text-xs">
+            <button onclick="speakKorean('아, 진짜 얼어 죽겠다!')" class="w-full p-3 bg-winter-bg hover:bg-winter-cardLight border border-winter-border hover:border-winter-ice rounded-2xl text-left transition flex items-center justify-between">
+              <div>
+                <p class="font-black text-winter-ice text-sm">«아, 진짜 얼어 죽겠다!»</p>
+                <p class="text-[10px] text-slate-400">"¡Ay, de verdad me voy a morir congelado!"</p>
+              </div>
+              <i data-lucide="volume-2" class="w-4 h-4 text-slate-500"></i>
+            </button>
+
+            <button onclick="speakKorean('손 시려워! 핫팩 있어?')" class="w-full p-3 bg-winter-bg hover:bg-winter-cardLight border border-winter-border hover:border-winter-ice rounded-2xl text-left transition flex items-center justify-between">
+              <div>
+                <p class="font-black text-white text-sm">«손 시려워! 핫팩 있어?»</p>
+                <p class="text-[10px] text-slate-400">"¡Se me entumen las manos! ¿Traes bolsita térmica?"</p>
+              </div>
+              <i data-lucide="volume-2" class="w-4 h-4 text-slate-500"></i>
+            </button>
+
+            <button onclick="speakKorean('이불 밖은 위험해... 그냥 집에 있자!')" class="w-full p-3 bg-winter-bg hover:bg-winter-cardLight border border-winter-border hover:border-winter-gold rounded-2xl text-left transition flex items-center justify-between">
+              <div>
+                <span class="text-[9px] font-bold text-winter-gold uppercase">Meme Nacional</span>
+                <p class="font-black text-winter-gold text-sm">«이불 밖은 위험해!»</p>
+                <p class="text-[10px] text-slate-400">"¡Afuera de las cobijas es peligroso!" (Excusa para no salir)</p>
+              </div>
+              <i data-lucide="volume-2" class="w-4 h-4 text-slate-500"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Derecha (7 cols): Los 4 Antojos Callejeros de Invierno -->
+        <div class="md:col-span-7 bg-winter-card border-2 border-winter-border rounded-3xl p-5 space-y-3 shadow-gold">
+          <div class="flex items-center justify-between border-b border-winter-border pb-2">
+            <span class="text-xs font-black text-winter-gold uppercase flex items-center gap-1.5">
+              <span>🥟</span> 겨울 길거리 간식 (Antojos Callejeros)
+            </span>
+            <span class="text-[10px] text-slate-400">Toca para escuchar</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <button onclick="speakKorean('붕어빵 삼천 원어치 주세요!')" class="p-3 bg-winter-bg hover:bg-winter-gold/15 border border-winter-border hover:border-winter-gold rounded-2xl text-left transition space-y-1">
+              <div class="flex justify-between items-center">
+                <span class="text-2xl">🐟</span>
+                <span class="text-[9px] font-mono font-bold text-winter-gold bg-winter-gold/10 px-2 py-0.5 rounded-md">팥붕 vs 슈붕</span>
+              </div>
+              <p class="font-black text-white text-sm">붕어빵 (Bungeoppang)</p>
+              <p class="text-[10px] text-slate-400 leading-snug">Pez relleno de frijol dulce (팥붕) o crema pastelera (슈붕).</p>
+            </button>
+
+            <button onclick="speakKorean('호떡 하나 먹고 갈래?')" class="p-3 bg-winter-bg hover:bg-winter-gold/15 border border-winter-border hover:border-winter-gold rounded-2xl text-left transition space-y-1">
+              <div class="flex justify-between items-center">
+                <span class="text-2xl">🥞</span>
+                <span class="text-[9px] font-mono font-bold text-winter-berry bg-winter-berry/10 px-2 py-0.5 rounded-md">¡Quema!</span>
+              </div>
+              <p class="font-black text-white text-sm">호떡 (Hotteok)</p>
+              <p class="text-[10px] text-slate-400 leading-snug">Hotcake frito relleno de miel derretida, canela y nueces.</p>
+            </button>
+
+            <button onclick="speakKorean('따뜻한 어묵 국물 마시자!')" class="p-3 bg-winter-bg hover:bg-winter-ice/15 border border-winter-border hover:border-winter-ice rounded-2xl text-left transition space-y-1">
+              <div class="flex justify-between items-center">
+                <span class="text-2xl">🍢</span>
+                <span class="text-[9px] font-mono font-bold text-winter-ice bg-winter-ice/10 px-2 py-0.5 rounded-md">Caldo Gratis</span>
+              </div>
+              <p class="font-black text-white text-sm">어묵 / 오뎅 (Eomuk)</p>
+              <p class="text-[10px] text-slate-400 leading-snug">Brochetas de pastel de pescado con vasito de caldo caliente.</p>
+            </button>
+
+            <button onclick="speakKorean('군고구마에 우유 먹으면 꿀맛이야!')" class="p-3 bg-winter-bg hover:bg-winter-pine/15 border border-winter-border hover:border-winter-pine rounded-2xl text-left transition space-y-1">
+              <div class="flex justify-between items-center">
+                <span class="text-2xl">🍠</span>
+                <span class="text-[9px] font-mono font-bold text-winter-pine bg-winter-pine/10 px-2 py-0.5 rounded-md">Clásico</span>
+              </div>
+              <p class="font-black text-white text-sm">군고구마 (Gungoguma)</p>
+              <p class="text-[10px] text-slate-400 leading-snug">Camote asado al carbón (se come con kimchi o leche fría).</p>
+            </button>
+          </div>
+
+          <div class="bg-winter-bg p-2.5 rounded-xl border border-winter-border text-[11px] text-slate-300">
+            💡 <strong class="text-winter-gold">붕세권 (Bung-se-gwon):</strong> Vivir cerca de un puesto de Bungeoppang (un privilegio en invierno).
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 2: NAVIDAD EN COREA (PAREJAS VS AMIGOS) ================= -->
+    <section class="slide flex-col items-center space-y-4 w-full py-1">
+      <div class="text-center space-y-1">
+        <span class="text-xs font-black text-winter-berry bg-winter-berry/15 px-3.5 py-1 rounded-full uppercase border border-winter-berry/30">
+          🎄 한국의 크리스마스 문화 (Cultura Navideña)
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black text-white">
+          Navidad en Corea: ¿San Valentín 2.0 o Fiesta con Amigos?
+        </h2>
+        <p class="text-xs text-slate-400 max-w-2xl mx-auto">
+          Dato cultural: En Corea las fiestas familiares son <strong>설날</strong> y <strong>추석</strong>. ¡La Navidad es el día más romántico del año para parejas (o de fiesta con amigos)!
+        </p>
+      </div>
+
+      <div class="w-full max-w-5xl grid grid-cols-1 md:grid-cols-2 gap-4">
+        
+        <!-- Izquierda: Vocabulario Navideño & Slang de Solteros -->
+        <div class="bg-winter-card border-2 border-winter-border rounded-3xl p-5 space-y-3 shadow-festive">
+          <div class="flex items-center justify-between border-b border-winter-border pb-2">
+            <span class="text-xs font-black text-winter-berry uppercase flex items-center gap-1.5">
+              <span>🎅</span> Slang de Navidad en Seúl
+            </span>
+            <span class="text-[10px] text-slate-400">Cultura Pop</span>
+          </div>
+
+          <div class="space-y-2.5 text-xs">
+            <button onclick="speakKorean('나 올해도 솔크야... 우리끼리 파티하자!')" class="w-full p-3 bg-winter-bg hover:bg-winter-berry/15 border border-winter-border hover:border-winter-berry rounded-2xl text-left transition">
+              <div class="flex justify-between">
+                <span class="font-black text-winter-berry text-sm">솔크 (Sol-keu)</span>
+                <span class="text-[10px] font-mono text-slate-400">솔로 크리스마스</span>
+              </div>
+              <p class="text-[11px] text-slate-300 pt-0.5">"Navidad Soltero/a". Ejemplo: <em>«나 올해도 솔크야! 우리끼리 놀자!»</em> (Este año también paso Navidad soltero, ¡festejemos entre nosotros!).</p>
+            </button>
+
+            <button onclick="speakKorean('명동 사람 진짜 많아! 커플 천국이야!')" class="w-full p-3 bg-winter-bg hover:bg-winter-gold/15 border border-winter-border hover:border-winter-gold rounded-2xl text-left transition">
+              <div class="flex justify-between">
+                <span class="font-black text-winter-gold text-sm">커플 천국 / 솔로 지옥</span>
+                <span class="text-[10px] font-mono text-slate-400">Humor Coreano</span>
+              </div>
+              <p class="text-[11px] text-slate-300 pt-0.5">"Paraíso de parejas / Infierno de solteros". Así describen salir a Myeongdong o Hongdae el 24 de diciembre.</p>
+            </button>
+
+            <button onclick="speakKorean('우와, 눈 온다! 화이트 크리스마스야!')" class="w-full p-3 bg-winter-bg hover:bg-winter-ice/15 border border-winter-border hover:border-winter-ice rounded-2xl text-left transition">
+              <div class="flex justify-between">
+                <span class="font-black text-winter-ice text-sm">화이트 크리스마스 & 첫눈</span>
+                <span class="text-[10px] font-mono text-slate-400">Romanticismo</span>
+              </div>
+              <p class="text-[11px] text-slate-300 pt-0.5">Navidad blanca y <strong>첫눈 (Primera nevada)</strong>: si ves caer la primera nieve con alguien, ¡se dice que se enamorarán!</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Derecha: Felicitaciones Navideñas (Banmal vs Jondaemal) -->
+        <div class="bg-winter-card border-2 border-winter-border rounded-3xl p-5 space-y-3 shadow-frost">
+          <div class="flex items-center justify-between border-b border-winter-border pb-2">
+            <span class="text-xs font-black text-winter-pine uppercase flex items-center gap-1.5">
+              <span>🎄</span> Cómo Felicitar en estas Fechas
+            </span>
+            <span class="text-[10px] text-slate-400">Toca para escuchar</span>
+          </div>
+
+          <div class="space-y-2.5 text-xs">
+            <div class="p-3 bg-winter-bg rounded-2xl border border-winter-border space-y-1.5">
+              <span class="text-[10px] font-bold text-winter-pine uppercase">1. Feliz Navidad (Universal)</span>
+              <div class="flex items-center justify-between">
+                <p class="font-black text-white text-sm">«메리 크리스마스! 행복한 하루 보내~»</p>
+                <button onclick="speakKorean('메리 크리스마스! 행복한 하루 보내!')" class="p-1.5 bg-winter-card rounded-lg text-winter-pine"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+              </div>
+              <p class="text-[10px] text-slate-400">"¡Feliz Navidad! ¡Que pases un día súper feliz!"</p>
+            </div>
+
+            <div class="p-3 bg-winter-bg rounded-2xl border border-winter-border space-y-1.5">
+              <span class="text-[10px] font-bold text-winter-gold uppercase">2. Felices Fiestas / Buen Fin de Año</span>
+              <div class="flex items-center justify-between">
+                <p class="font-black text-white text-sm">«연말 잘 보내고 감기 조심해!»</p>
+                <button onclick="speakKorean('연말 잘 보내고 감기 조심해!')" class="p-1.5 bg-winter-card rounded-lg text-winter-gold"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+              </div>
+              <p class="text-[10px] text-slate-400">"¡Pasa un buen fin de año y cuídate de no resfriarte!" (Saludo súper coreano).</p>
+            </div>
+
+            <div class="p-3 bg-winter-bg rounded-2xl border border-winter-border space-y-1.5">
+              <span class="text-[10px] font-bold text-winter-ice uppercase">3. Versión Formal (Jondaemal)</span>
+              <div class="flex items-center justify-between">
+                <p class="font-black text-white text-sm">«즐거운 연말 보내세요!»</p>
+                <button onclick="speakKorean('즐거운 연말 보내세요!')" class="p-1.5 bg-winter-card rounded-lg text-winter-ice"><i data-lucide="volume-2" class="w-4 h-4"></i></button>
+              </div>
+              <p class="text-[10px] text-slate-400">"¡Que tenga unas felices fiestas de fin de año!"</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 3: INTERCAMBIO DE REGALOS & CENAS DE FIN DE AÑO ================= -->
+    <section class="slide flex-col items-center space-y-4 w-full py-1">
+      <div class="text-center space-y-1">
+        <span class="text-xs font-black text-winter-gold bg-winter-gold/15 px-3.5 py-1 rounded-full uppercase border border-winter-gold/30">
+          🎁 선물 교환 & 연말 파티 (Regalos & Fiestas)
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black text-white">
+          Dar Regalos, Reaccionar y Brindar en la Cena
+        </h2>
+      </div>
+
+      <div class="w-full max-w-5xl grid grid-cols-1 md:grid-cols-2 gap-4">
+        
+        <!-- Izquierda: Dar y Recibir Regalos -->
+        <div class="bg-winter-card border-2 border-winter-border rounded-3xl p-5 space-y-3 shadow-festive">
+          <div class="flex items-center justify-between border-b border-winter-border pb-2">
+            <span class="text-xs font-black text-winter-berry uppercase flex items-center gap-1.5">
+              <span>🎁</span> El Ritual del Regalo (선물 주고받기)
+            </span>
+            <span class="text-[10px] text-slate-400">Banmal</span>
+          </div>
+
+          <div class="space-y-2.5 text-xs">
+            <button onclick="speakKorean('짜잔! 너 주려고 작은 선물 준비했어!')" class="w-full p-3 bg-winter-bg hover:bg-winter-cardLight border border-winter-border rounded-2xl text-left transition">
+              <span class="text-[9px] font-bold text-winter-gold uppercase">Al entregar el regalo</span>
+              <p class="font-black text-white text-sm">«짜잔! 너 주려고 선물 준비했어!»</p>
+              <p class="text-[10px] text-slate-400">"¡Tarán! ¡Preparé un regalito para darte!"</p>
+            </button>
+
+            <button onclick="speakKorean('헐, 완전 내 취향 저격이야! 진짜 고마워!')" class="w-full p-3 bg-winter-bg hover:bg-winter-berry/15 border border-winter-border hover:border-winter-berry rounded-2xl text-left transition">
+              <span class="text-[9px] font-bold text-winter-berry uppercase">Al abrirlo (Slang Top)</span>
+              <p class="font-black text-winter-berry text-sm">«완전 내 취향 저격이야! 감동이야!»</p>
+              <p class="text-[10px] text-slate-400">"¡Le diste justo en el blanco a mis gustos (취향 저격)! ¡Qué conmovedor!"</p>
+            </button>
+
+            <button onclick="speakKorean('에이, 뭘 이런 걸 다 샀어~ 잘 쓸게!')" class="w-full p-3 bg-winter-bg hover:bg-winter-cardLight border border-winter-border rounded-2xl text-left transition">
+              <span class="text-[9px] font-bold text-winter-ice uppercase">Agradecimiento modesto</span>
+              <p class="font-black text-white text-sm">«에이, 뭘 이런 걸 다 샀어~ 잘 쓸게!»</p>
+              <p class="text-[10px] text-slate-400">"¡Ay, para qué te molestaste en comprar esto~ Lo voy a usar mucho!"</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Derecha: Cenas de Fin de Año (송년회 & 홈파티) -->
+        <div class="bg-winter-card border-2 border-winter-border rounded-3xl p-5 space-y-3 shadow-gold">
+          <div class="flex items-center justify-between border-b border-winter-border pb-2">
+            <span class="text-xs font-black text-winter-gold uppercase flex items-center gap-1.5">
+              <span>🥂</span> Cena de Fin de Año (연말 파티 / 송년회)
+            </span>
+            <span class="text-[10px] text-slate-400">Celebración</span>
+          </div>
+
+          <p class="text-[11px] text-slate-300 leading-relaxed">
+            En diciembre todos se reúnen en <strong class="text-winter-gold">송년회 (Song-nyeon-hoe)</strong>: reuniones para despedir el año viejo y agradecer haber sobrevivido juntos.
+          </p>
+
+          <div class="space-y-2.5 text-xs">
+            <button onclick="speakKorean('우리 연말에 홈파티 할까? 케이크도 사자!')" class="w-full p-3 bg-winter-bg hover:bg-winter-cardLight border border-winter-border rounded-2xl text-left transition">
+              <p class="font-black text-white text-sm">«우리 연말에 홈파티 할까? 케이크도 사자!»</p>
+              <p class="text-[10px] text-slate-400">"¿Hacemos fiesta en casa a fin de año? ¡Compremos pastel también!"</p>
+            </button>
+
+            <button onclick="speakKorean('올 한 해 동안 진짜 수고 많았어! 짠!')" class="w-full p-3 bg-winter-bg hover:bg-winter-gold/15 border border-winter-border hover:border-winter-gold rounded-2xl text-left transition">
+              <span class="text-[9px] font-bold text-winter-gold uppercase">El Brindis Obligatorio</span>
+              <p class="font-black text-winter-gold text-sm">«올 한 해 동안 진짜 수고 많았어! 짠!»</p>
+              <p class="text-[10px] text-slate-400">"¡De verdad trabajaste/te esforzaste muchísimo este año! ¡Salud!"</p>
+            </button>
+
+            <button onclick="speakKorean('내년에도 우리 우정 변치 말자!')" class="w-full p-3 bg-winter-bg hover:bg-winter-cardLight border border-winter-border rounded-2xl text-left transition">
+              <p class="font-black text-white text-sm">«내년에도 우리 우정 변치 말자!»</p>
+              <p class="text-[10px] text-slate-400">"¡Que el próximo año nuestra amistad siga igual de fuerte!"</p>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 4: AÑO NUEVO & PROPÓSITOS ================= -->
+    <section class="slide flex-col items-center space-y-4 w-full py-1">
+      <div class="text-center space-y-1">
+        <span class="text-xs font-black text-winter-pine bg-winter-pine/15 px-3.5 py-1 rounded-full uppercase border border-winter-pine/30">
+          🎆 새해 복 많이 받아! (Año Nuevo & Deseos)
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black text-white">
+          Deseos de Año Nuevo y Propósitos (새해 목표)
+        </h2>
+      </div>
+
+      <div class="w-full max-w-3xl bg-winter-card border-2 border-winter-border rounded-3xl p-5 sm:p-6 shadow-gold space-y-4">
+        
+        <!-- Saludo Principal -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <button onclick="speakKorean('새해 복 많이 받아! 올해는 대박 나자!')" class="p-3.5 bg-winter-bg hover:bg-winter-gold/15 border-2 border-winter-gold/40 rounded-2xl text-left transition">
+            <span class="text-[10px] font-black text-winter-gold uppercase">Con Amigos (Banmal)</span>
+            <p class="font-black text-white text-base pt-0.5">«새해 복 많이 받아!»</p>
+            <p class="text-[11px] text-slate-400">"¡Recibe mucha suerte este Año Nuevo!"</p>
+          </button>
+
+          <button onclick="speakKorean('새해 복 많이 받으세요! 건강하세요!')" class="p-3.5 bg-winter-bg hover:bg-winter-ice/15 border-2 border-winter-ice/40 rounded-2xl text-left transition">
+            <span class="text-[10px] font-black text-winter-ice uppercase">Con Mayores (Jondaemal)</span>
+            <p class="font-black text-white text-base pt-0.5">«새해 복 많이 받으세요!»</p>
+            <p class="text-[11px] text-slate-400">"¡Feliz Año Nuevo, mucha bendición y salud!"</p>
+          </button>
+        </div>
+
+        <!-- Selector de Propósito de Año Nuevo -->
+        <div class="space-y-2 pt-1">
+          <p class="text-xs font-bold text-slate-300">Elige tu propósito principal para el próximo año:</p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-bold">
+            <button onclick="setResolution('한국 여행 가기', 'viajar a Corea')" class="p-2.5 bg-winter-bg hover:bg-winter-ice/20 border border-winter-border hover:border-winter-ice rounded-xl text-center transition">
+              ✈️ 한국 여행<br><span class="text-[10px] font-normal text-slate-400">Viajar a Corea</span>
+            </button>
+            <button onclick="setResolution('한국어 더 열심히 공부하기', 'estudiar más coreano')" class="p-2.5 bg-winter-bg hover:bg-winter-ice/20 border border-winter-border hover:border-winter-ice rounded-xl text-center transition">
+              📚 한국어 공부<br><span class="text-[10px] font-normal text-slate-400">Estudiar coreano</span>
+            </button>
+            <button onclick="setResolution('돈 많이 모으기', 'ahorrar mucho dinero')" class="p-2.5 bg-winter-bg hover:bg-winter-ice/20 border border-winter-border hover:border-winter-ice rounded-xl text-center transition">
+              💰 돈 모으기<br><span class="text-[10px] font-normal text-slate-400">Ahorrar dinero</span>
+            </button>
+            <button onclick="setResolution('솔크 탈출하기', 'dejar de estar soltero/a')" class="p-2.5 bg-winter-bg hover:bg-winter-berry/20 border border-winter-border hover:border-winter-berry rounded-xl text-center transition">
+              💘 솔크 탈출<br><span class="text-[10px] font-normal text-slate-400">Conseguir pareja</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-winter-bg p-4 rounded-2xl border border-winter-border text-center space-y-1">
+          <span class="text-[10px] font-mono text-winter-pine uppercase font-bold">Tu Propósito en Banmal:</span>
+          <h3 id="resolutionKr" class="text-lg sm:text-xl font-black text-white">
+            "내년 내 목표는 무조건 <span class="text-winter-gold underline">한국 여행 가기</span>야! 꼭 이룰 거야!"
+          </h3>
+          <p id="resolutionEs" class="text-xs text-slate-400 italic">
+            "¡Mi meta para el próximo año es sin duda viajar a Corea! ¡Lo voy a lograr!"
+          </p>
+        </div>
+
+        <button onclick="speakResolution()" class="w-full py-2.5 bg-gradient-to-r from-winter-gold to-amber-500 hover:opacity-90 text-slate-950 font-black text-xs rounded-xl transition flex items-center justify-center gap-1.5">
+          <i data-lucide="volume-2" class="w-4 h-4"></i> Declarar mi propósito en voz alta
+        </button>
+
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 5: CARRUSEL DE 4 ROLEPLAYS DE INVIERNO ================= -->
+    <section class="slide flex-col items-center space-y-3.5 w-full py-1">
+      <div class="text-center space-y-1">
+        <span class="text-xs font-black text-winter-ice bg-winter-ice/15 px-3.5 py-1 rounded-full uppercase border border-winter-ice/30">
+          🎭 겨울 롤플레잉 (Práctica en Parejas)
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black text-white">
+          4 Escenas Reales de Invierno y Fiestas
+        </h2>
+      </div>
+
+      <!-- Píldoras del Carrusel -->
+      <div class="w-full max-w-4xl flex items-center justify-between gap-1.5 overflow-x-auto custom-scrollbar pb-1">
+        <button onclick="selectWinRoleplay(0)" id="winTab0" class="win-pill flex-1 py-2 px-3 rounded-xl text-xs font-bold transition whitespace-nowrap bg-winter-ice text-slate-950 font-black shadow-sm">
+          1. Comprando Bungeoppang
+        </button>
+        <button onclick="selectWinRoleplay(1)" id="winTab1" class="win-pill flex-1 py-2 px-3 rounded-xl text-xs font-bold transition whitespace-nowrap bg-winter-card text-slate-400 hover:text-white border border-winter-border">
+          2. Plan de Navidad Solteros
+        </button>
+        <button onclick="selectWinRoleplay(2)" id="winTab2" class="win-pill flex-1 py-2 px-3 rounded-xl text-xs font-bold transition whitespace-nowrap bg-winter-card text-slate-400 hover:text-white border border-winter-border">
+          3. Intercambio de Regalos
+        </button>
+        <button onclick="selectWinRoleplay(3)" id="winTab3" class="win-pill flex-1 py-2 px-3 rounded-xl text-xs font-bold transition whitespace-nowrap bg-winter-card text-slate-400 hover:text-white border border-winter-border">
+          4. Brindis de Año Nuevo
+        </button>
+      </div>
+
+      <!-- Tarjeta Central de Diálogo -->
+      <div class="w-full max-w-4xl bg-winter-card border-2 border-winter-border rounded-3xl p-5 sm:p-6 shadow-frost space-y-4">
+        <div class="flex items-center justify-between border-b border-winter-border pb-2.5">
+          <div class="flex items-center gap-2">
+            <span id="winIcon" class="text-2xl">🐟</span>
+            <div>
+              <h3 id="winTitle" class="text-sm sm:text-base font-black text-white">
+                Escenario 1: ¡Hace un frío mortal! Comprando Bungeoppang
+              </h3>
+              <p id="winSub" class="text-[11px] text-slate-400">Banmal con amigos y Jondaemal con el puesto</p>
+            </div>
+          </div>
+          <span id="winCounter" class="text-xs font-mono font-black text-winter-ice bg-winter-bg px-2.5 py-1 rounded-xl border border-winter-border">
+            1 / 4
+          </span>
+        </div>
+
+        <div class="space-y-3">
+          <!-- Persona A -->
+          <div class="p-3.5 bg-winter-bg rounded-2xl border border-winter-border flex items-start justify-between gap-3">
+            <div class="space-y-1">
+              <span id="winSpeakerA" class="text-[10px] font-black text-winter-ice uppercase">👤 Amigo A:</span>
+              <p id="winLineAKr" class="font-black text-white text-sm sm:text-base">«아, 진짜 얼어 죽겠다! 야, 저기 붕어빵 판다! 팥붕 먹을래 슈붕 먹을래?»</p>
+              <p id="winLineAEs" class="text-xs text-slate-400 italic">"¡Ay, me muero de frío! ¡Oye, allá venden bungeoppang! ¿Quieres de frijol dulce o de crema?"</p>
+            </div>
+            <button onclick="playWinLine('A')" class="p-2 text-slate-400 hover:text-white bg-winter-card rounded-xl border border-winter-border transition flex-shrink-0">
+              <i data-lucide="volume-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Persona B -->
+          <div class="p-3.5 bg-winter-cardLight rounded-2xl border border-winter-border flex items-start justify-between gap-3">
+            <div class="space-y-1">
+              <span id="winSpeakerB" class="text-[10px] font-black text-winter-gold uppercase">👤 Amigo B:</span>
+              <p id="winLineBKr" class="font-black text-white text-sm sm:text-base">«당연히 슈붕이지! 사장님, 슈크림 붕어빵 삼천 원어치 주세요!»</p>
+              <p id="winLineBEs" class="text-xs text-slate-300 italic">"¡Obvio de crema! Señor, ¡denos 3,000 wones de bungeoppang de crema, porfa!"</p>
+            </div>
+            <button onclick="playWinLine('B')" class="p-2 text-slate-400 hover:text-white bg-winter-card rounded-xl border border-winter-border transition flex-shrink-0">
+              <i data-lucide="volume-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-winter-bg p-3 rounded-2xl border border-winter-border flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="font-bold text-slate-400 flex items-center gap-1">
+            <i data-lucide="key" class="w-3.5 h-3.5 text-winter-gold"></i> Tip callejero:
+          </span>
+          <span id="winTip" class="font-black text-winter-gold">
+            ~원어치 (won-eo-chi) significa "lo equivalente a X cantidad de dinero" (ej. 삼천 원어치 = 3,000 wones de producto).
+          </span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="w-full px-4 sm:px-8 py-3.5 border-t border-winter-border bg-winter-bg/90 backdrop-blur-md flex items-center justify-between sticky bottom-0 z-40">
+    <button onclick="prevSlide()" class="px-4 py-2 rounded-xl bg-winter-card hover:bg-winter-cardLight text-slate-300 text-xs font-bold border border-winter-border transition flex items-center gap-1.5">
+      <i data-lucide="arrow-left" class="w-4 h-4"></i> Anterior
+    </button>
+    <span class="text-xs text-slate-500 hidden sm:inline">Navega con flechas ← →</span>
+    <button onclick="nextSlide()" class="px-5 py-2 rounded-xl bg-gradient-to-r from-winter-ice to-sky-400 hover:opacity-90 text-slate-950 text-xs font-black shadow-frost transition flex items-center gap-1.5">
+      Siguiente <i data-lucide="arrow-right" class="w-4 h-4"></i>
+    </button>
+  </footer>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    lucide.createIcons();
+
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const indicator = document.getElementById('slideIndicator');
+    const navPills = document.querySelectorAll('.win-nav-pill');
+
+    function updateSlide() {
+      slides.forEach((s, idx) => s.classList.toggle('active', idx === currentSlide));
+      indicator.textContent = `${currentSlide + 1} / ${slides.length}`;
+      navPills.forEach((p, idx) => {
+        if (idx === currentSlide) {
+          p.className = "win-nav-pill px-3 py-1.5 rounded-xl transition bg-winter-ice text-slate-950 font-black shadow-sm";
+        } else {
+          p.className = "win-nav-pill px-3 py-1.5 rounded-xl transition text-slate-400 hover:text-white";
+        }
+      });
+    }
+
+    function nextSlide() {
+      if (currentSlide < slides.length - 1) {
+        currentSlide++;
+        updateSlide();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        currentSlide--;
+        updateSlide();
+      }
+    }
+
+    function goToSlide(idx) {
+      currentSlide = idx;
+      updateSlide();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+    });
+
+    function speakKorean(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const clean = text.replace(/[«»!?,~]/g, '');
+        const u = new SpeechSynthesisUtterance(clean);
+        u.lang = 'ko-KR';
+        u.rate = 0.94;
+        window.speechSynthesis.speak(u);
+      }
+    }
+
+    // Efecto de Nieve Animada
+    let snowEnabled = true;
+    const snowContainer = document.getElementById('snowContainer');
+
+    function createSnowflakes() {
+      snowContainer.innerHTML = '';
+      if (!snowEnabled) return;
+      for (let i = 0; i < 24; i++) {
+        const flake = document.createElement('div');
+        flake.className = 'snowflake';
+        flake.textContent = i % 2 === 0 ? '❄' : '•';
+        flake.style.left = Math.random() * 100 + 'vw';
+        flake.style.fontSize = (Math.random() * 10 + 8) + 'px';
+        flake.style.animationDuration = (Math.random() * 6 + 6) + 's';
+        flake.style.animationDelay = (Math.random() * 5) + 's';
+        snowContainer.appendChild(flake);
+      }
+    }
+    createSnowflakes();
+
+    function toggleSnow() {
+      snowEnabled = !snowEnabled;
+      const btn = document.getElementById('snowBtn');
+      if (snowEnabled) {
+        btn.className = "p-2 sm:px-3 sm:py-1.5 rounded-2xl bg-winter-ice text-slate-950 font-black text-xs transition flex items-center gap-1.5 shadow-frost";
+        btn.innerHTML = '❄️ <span class="hidden sm:inline">Nieve ON</span>';
+        createSnowflakes();
+      } else {
+        btn.className = "p-2 sm:px-3 sm:py-1.5 rounded-2xl bg-winter-card border border-winter-border text-slate-400 font-bold text-xs transition flex items-center gap-1.5";
+        btn.innerHTML = '❄️ <span class="hidden sm:inline">Nieve OFF</span>';
+        snowContainer.innerHTML = '';
+      }
+    }
+
+    // Slide 4: Propósitos de Año Nuevo
+    let currentResolution = "한국 여행 가기";
+
+    function setResolution(kr, es) {
+      currentResolution = kr;
+      document.getElementById('resolutionKr').innerHTML = 
+        `"내년 내 목표는 무조건 <span class="text-winter-gold underline">${kr}</span>야! 꼭 이룰 거야!"`;
+      document.getElementById('resolutionEs').textContent = 
+        `"¡Mi meta para el próximo año es sin duda ${es}! ¡Lo voy a lograr!"`;
+      speakResolution();
+    }
+
+    function speakResolution() {
+      speakKorean(`내년 내 목표는 무조건 ${currentResolution}야! 꼭 이룰 거야!`);
+    }
+
+    // Slide 5: Carrusel de 4 Roleplays
+    const winRoleplays = [
+      {
+        icon: "🐟",
+        title: "Escenario 1: ¡Hace un frío mortal! Comprando Bungeoppang",
+        sub: "Banmal con amigos y Jondaemal con el puesto",
+        spA: "👤 Amigo A:",
+        aKr: "«아, 진짜 얼어 죽겠다! 야, 저기 붕어빵 판다! 팥붕 먹을래 슈붕 먹을래?»",
+        aEs: "\"¡Ay, me muero de frío! ¡Oye, allá venden bungeoppang! ¿Quieres de frijol dulce o de crema?\"",
+        spB: "👤 Amigo B:",
+        bKr: "«당연히 슈붕이지! 사장님, 슈크림 붕어빵 삼천 원어치 주세요!»",
+        bEs: "\"¡Obvio de crema! Señor, ¡denos 3,000 wones de bungeoppang de crema, porfa!\"",
+        tip: "~원어치 (won-eo-chi) significa 'lo equivalente a X cantidad de dinero' (ej. 삼천 원어치 = 3,000 wones de producto)."
+      },
+      {
+        icon: "🎄",
+        title: "Escenario 2: Plan de Navidad para Solteros (솔크 파티)",
+        sub: "Organizando fiesta en casa para huir de las parejas",
+        spA: "👤 Amigo A:",
+        aKr: "«너 이번 크리스마스 때 뭐 해? 설마 또 집에서 혼자 드라마 볼 거야?»",
+        aEs: "\"¿Qué vas a hacer esta Navidad? ¿A poco otra vez te vas a quedar solo viendo dramas en casa?\"",
+        spB: "👤 Amigo B:",
+        bKr: "«응, 나 올해도 솔크야... 밖에 나가면 커플 천국이잖아! 그냥 우리 집에서 홈파티 하자!»",
+        bEs: "\"Sí, este año también soy 솔크... ¡si sales está lleno de parejas! Mejor hagamos fiesta en mi casa.\"",
+        tip: "솔크 (솔로 크리스마스) = pasar Navidad soltero/a."
+      },
+      {
+        icon: "🎁",
+        title: "Escenario 3: Intercambio de Regalos (선물 교환)",
+        sub: "Sorprender a tu amigo con algo que le encanta",
+        spA: "👤 Amigo A:",
+        aKr: "«메리 크리스마스! 짜잔, 너 생각나서 작은 선물 준비했어. 열어봐!»",
+        aEs: "\"¡Feliz Navidad! Tarán, pensé en ti y te preparé un detallito. ¡Ábrelo!\"",
+        spB: "👤 Amigo B:",
+        bKr: "«헐, 대박! 이거 완전 내 취향 저격이야! 진짜 감동이야, 고마워!»",
+        bEs: "\"¡Uff, qué locura! ¡Esto le dio justo al blanco a mis gustos! ¡Qué emoción, gracias!\"",
+        tip: "취향 저격 (chwi-hyang jeo-gyeok) = dar en el blanco exacto de los gustos de alguien."
+      },
+      {
+        icon: "🎆",
+        title: "Escenario 4: Cuenta Regresiva y Brindis de Año Nuevo",
+        sub: "Despidiendo el año con los mejores deseos",
+        spA: "👤 Amigo A:",
+        aKr: "«우와, 벌써 새해다! 올 한 해 동안 진짜 수고 많았어! 다 같이 짠!»",
+        aEs: "\"¡Wow, ya es Año Nuevo! ¡De verdad te esforzaste mucho este año! ¡Todos salud!\"",
+        spB: "👤 Amigo B:",
+        bKr: "«새해 복 많이 받아! 내년에는 우리 꼭 같이 한국 여행 가자!»",
+        bEs: "\"¡Feliz Año Nuevo! ¡El próximo año vayamos juntos de viaje a Corea sí o sí!\"",
+        tip: "수고 많았어 = 'Trabajaste/te esforzaste duro' (el reconocimiento más cálido en Corea)."
+      }
+    ];
+
+    let currentWinIdx = 0;
+
+    function selectWinRoleplay(idx) {
+      currentWinIdx = idx;
+      const r = winRoleplays[idx];
+      document.querySelectorAll('.win-pill').forEach((b, i) => {
+        b.className = i === idx
+          ? "win-pill flex-1 py-2 px-3 rounded-xl text-xs font-bold transition whitespace-nowrap bg-winter-ice text-slate-950 font-black shadow-sm"
+          : "win-pill flex-1 py-2 px-3 rounded-xl text-xs font-bold transition whitespace-nowrap bg-winter-card text-slate-400 hover:text-white border border-winter-border";
+      });
+      document.getElementById('winIcon').textContent = r.icon;
+      document.getElementById('winTitle').textContent = r.title;
+      document.getElementById('winSub').textContent = r.sub;
+      document.getElementById('winCounter').textContent = `${idx + 1} / ${winRoleplays.length}`;
+      document.getElementById('winSpeakerA').textContent = r.spA;
+      document.getElementById('winLineAKr').textContent = r.aKr;
+      document.getElementById('winLineAEs').textContent = r.aEs;
+      document.getElementById('winSpeakerB').textContent = r.spB;
+      document.getElementById('winLineBKr').textContent = r.bKr;
+      document.getElementById('winLineBEs').textContent = r.bEs;
+      document.getElementById('winTip').textContent = r.tip;
+    }
+
+    function playWinLine(spk) {
+      const r = winRoleplays[currentWinIdx];
+      speakKorean(spk === 'A' ? r.aKr : r.bKr);
+    }
+  </script>
+</body>
+</html>
